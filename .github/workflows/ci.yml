@@ -35,6 +35,15 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq shellcheck
           shellcheck scripts/*.sh scripts/*/*.sh
+      - name: Install actionlint
+        run: |
+          curl -fsSL -o /tmp/actionlint_1.7.12_linux_amd64.tar.gz https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          curl -fsSL -o /tmp/actionlint_1.7.12_checksums.txt https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_checksums.txt
+          cd /tmp
+          grep 'actionlint_1.7.12_linux_amd64.tar.gz' actionlint_1.7.12_checksums.txt | sha256sum -c -
+          sudo tar -xzf actionlint_1.7.12_linux_amd64.tar.gz -C /usr/local/bin actionlint
+      - name: Lint GitHub workflows
+        run: actionlint -shellcheck "$(command -v shellcheck)" .github/workflows/*.yml
       - name: Verify ISO 20022 XSD provenance
         run: python scripts/verify/iso_schemas.py
       - name: Required documentation present
@@ -211,7 +220,7 @@ jobs:
         run: |
           docker run -d --name agora-api-ci -p 127.0.0.1:8000:8000 project-agora-api:ci
           ok=0
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/health >/dev/null; then ok=1; break; fi
             sleep 1
           done
@@ -222,7 +231,7 @@ jobs:
         run: |
           docker run -d --name agora-bridge-ci -p 127.0.0.1:31900:31900 project-agora-chain-bridge:ci
           ok=0
-          for i in $(seq 1 20); do
+          for _ in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:31900/health >/dev/null; then ok=1; break; fi
             sleep 1
           done

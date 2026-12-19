@@ -23,7 +23,7 @@ python3 -m venv .venv
 .venv/bin/python -m agora.cli serve
 ```
 
-- Use `--db /path/to/file.db` to choose the SQLite file. The default is the CLI's local path.
+- Use the global option `--db /path/to/file.db` before the subcommand to choose the SQLite file, for example `agora --db .runtime/demo.db serve`. The default is the CLI's local path.
 - Use `token issue <actor>` to create a bearer token. Tokens are shown once.
 - The API binds to loopback by default.
 - Stop the server with Ctrl-C.

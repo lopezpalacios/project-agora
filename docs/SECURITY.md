@@ -67,7 +67,7 @@ Out of scope or not adequately controlled: hostile insiders with database/host a
 - `.env`, runtime databases, keys, Terraform state, generated Terraform backends and `.tools` are ignored. Only `.env.example` is committed.
 - CI runs secret scanning and a Python dependency audit. Node production dependencies are audited; the runtime bridge no longer imports the EAS build toolchain.
 - EAS ABIs/bytecode are vendored from a pinned package version, eliminating 214 packages (including build tooling) from the runtime dependency graph. The runtime `npm audit --omit=dev` is clean at the time of writing.
-- Requirements are pinned. Container base images are pinned by digest.
+- Requirements are pinned. Container base images are pinned by digest. The first hosted security run found advisories in `cryptography 46.0.7`; the runtime/dev pin was upgraded to `51.0.1` and `pip-audit` then reported no known vulnerabilities for the recorded requirements sets.
 - GitHub Actions are version-pinned to major releases. For a production repository, pinning actions to commit SHAs and enabling Dependabot would be stronger controls.
 
 ## Known gaps and production requirements

@@ -71,7 +71,8 @@ The chain was later affected by the upstream operator's one-second JVM liveness 
 
 - `./scripts/test/all.sh` → 111 passed, 0 failed, 0 skipped. The machine-readable summary is [evidence/test-results.json](../evidence/test-results.json); the raw JUnit XML under `evidence/runtime/` is ignored by Git.
 - Ruff lint and format checks were run locally on the Agora code and verification scripts.
-- ShellCheck passes on `scripts/*.sh` and `scripts/*/*.sh`.
+- ShellCheck passes on `scripts/*.sh` and `scripts/*/*.sh`; actionlint validates the GitHub workflows (including inline shell).
+- pip-audit found advisories in `cryptography 46.0.7`; it was upgraded to `51.0.1` and runtime/dev requirements now audit clean. The first hosted CI run exposed this.
 - ISO provenance check: 8/8 official XSDs matched their pinned SHA-256 values.
 - Terraform: format/init/validate passes; the default plan creates no resources; provider lock includes Linux and macOS hashes.
 - Ansible syntax check passes; Headscale YAML parses.

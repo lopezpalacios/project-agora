@@ -10,7 +10,7 @@ Runs on pull requests, pushes to `main`/`develop` and manual dispatch. Jobs:
 
 | Job | What it validates | Dependency |
 | --- | --- | --- |
-| `lint` | Ruff lint and format; ShellCheck; required documentation files; ISO 20022 XSD SHA-256 provenance; JSON parse checks | none |
+| `lint` | Ruff lint and format; ShellCheck; actionlint workflow validation; required documentation files; ISO 20022 XSD SHA-256 provenance; JSON parse checks | none |
 | `python-tests` | Full Python suite via `scripts/test/all.sh`; JUnit XML and summary artifact | none |
 | `node-build` | Locked bridge install, TypeScript build, production dependency audit | none |
 | `nix-check` | `nix flake check`; tests and environment verification inside the Nix shell | none |
@@ -27,6 +27,7 @@ Key controls:
 - **Artifacts:** the Python test job uploads `evidence/test-results.json` and the JUnit result even when the suite fails.
 - **Nix:** the pinned Python dependency libraries are built with their upstream package test suites disabled. This avoids unrelated heavyweight test closures (for example SciPy pulled through Pydantic's optional test dependencies) and an upstream `python-ulid` test failure. Library sources are unchanged and Agora's own tests still run in `nix flake check` and the Nix dev-shell job. This is documented in [BUILD_STATUS.md](BUILD_STATUS.md).
 - **Action versions:** actions are pinned to major versions. For a production repository, pin to commit SHAs and use Dependabot/renovation policy. Terraform provider and base image digests are pinned.
+- **Security audit response:** pip-audit initially found advisories in cryptography 46.0.7. The pin was upgraded to 51.0.1; `pip-audit -r requirements.txt` and `-r requirements-dev.txt` both report no known vulnerabilities in the recorded local run. The first CI failure was fixed rather than suppressed.
 
 ### `.github/workflows/release.yml`
 
