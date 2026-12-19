@@ -106,7 +106,7 @@ nix develop
 nix flake check
 ```
 
-The dev shell provides Python and pinned package dependencies, Node 24, Kubernetes/Helm tooling, Terraform, Ansible, shellcheck and test tools. The flake builds the pinned Python libraries without their upstream package test suites to avoid unrelated heavy test closures and an upstream test failure; library sources are unmodified and Agora's own tests still run. This is disclosed in [BUILD_STATUS.md](BUILD_STATUS.md).
+The dev shell provides Python and pinned package dependencies, Node 24, Kubernetes/Helm tooling, Terraform, Ansible, shellcheck and test tools. The flake disables upstream tests only for FastAPI and Pydantic, whose test inputs pull unrelated heavy closures and an upstream test failure; library sources are unmodified and Agora's own tests still run. This is disclosed in [BUILD_STATUS.md](BUILD_STATUS.md).
 
 ## Stopping the local lab
 

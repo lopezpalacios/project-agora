@@ -100,9 +100,9 @@
 - **Consequences:** bridge authentication is not production mTLS and is token-optional by default. There is no per-endpoint authorization of chain capabilities. The bridge is not safe to expose publicly.
 - **Revisit:** before multi-user or cross-host use; add mTLS, per-principal authorization, secret management and audit.
 
-## ADR-015 — Nix dev shell builds Python dependencies without upstream package tests
+## ADR-015 — Nix dev shell disables FastAPI/Pydantic test closures
 
-- **Decision:** pin nixpkgs and the flake lock; build the devShell/check environment with Nix; build the pinned Python dependency libraries with `doCheck = false` (and no install checks).
-- **Why:** upstream package test closures pull unrelated heavy dependencies (for example SciPy through Pydantic's optional test dependencies) and at the pinned nixpkgs revision `python-ulid` has a failing upstream test. Those checks block or severely slow the Agora environment. Library sources are unchanged.
-- **Consequences:** the Nix validation does not re-run the dependency libraries' own test suites; Agora's own tests and shell checks do run in `nix flake check` and the dev shell. The policy is visible in `flake.nix` and documented; it should be narrowed when nixpkgs test closures are tractable.
-- **Revisit:** on each nixpkgs update; try enabling dependency tests where feasible and fix the pin if needed.
+- **Decision:** pin nixpkgs and the flake lock; build the devShell/check environment with Nix; disable upstream tests and test inputs only for FastAPI and Pydantic via the interpreter's `packageOverrides`.
+- **Why:** those packages' test closures pull unrelated heavy dependencies (pydantic-extra-types, python-ulid, SciPy via optional test dependencies) and at the pinned nixpkgs revision `python-ulid` has a failing upstream test. The remaining Python dependency closure uses standard pinned nixpkgs packages and binary caches. Library sources are unchanged.
+- **Consequences:** Nix does not run the FastAPI/Pydantic upstream test suites; Agora's own tests and shell checks do run in `nix flake check` and the dev shell. The policy is visible in `flake.nix` and documented.
+- **Revisit:** on each nixpkgs update; replace this with a pinned pip/wheel environment or enable those tests when the dependency closures are tractable.

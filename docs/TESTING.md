@@ -74,4 +74,4 @@ The real tests are not in the default pytest suite because they require a Kubern
 - The test suite reports 0 skipped tests in the recorded run.
 - No test is marked passed if it was skipped.
 - Real-chain checks have separate evidence and are not counted as part of the 111 automated tests.
-- The Nix build disables upstream Python package test suites when building dependency libraries; that is a build-system workaround, not an Agora test. Agora's 111 tests run in `nix flake check` and the Nix dev shell. See [BUILD_STATUS.md](BUILD_STATUS.md).
+- The Nix build disables upstream tests for FastAPI and Pydantic only (their test-only inputs pull heavyweight extra closures); that is a build-system workaround, not an Agora test. Agora's 111 tests run in `nix flake check` and the Nix dev shell. See [BUILD_STATUS.md](BUILD_STATUS.md).

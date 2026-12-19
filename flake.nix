@@ -6,12 +6,6 @@
   outputs = { self, nixpkgs }:
     let
       systems = [ "aarch64-darwin" "x86_64-linux" "aarch64-linux" ];
-      # nixpkgs' interpreter package sets are only affected by packageOverrides,
-      # not by replacing pkgs.python312Packages. Build dependency libraries without
-      # running every upstream package's own test suite: those test closures include
-      # unrelated heavy packages (SciPy through Pydantic's optional test inputs) and
-      # an upstream python-ulid test failure at this revision. Library sources are
-      # unchanged; Agora's own tests still run in the flake check and dev shell.
       nixpkgsFor = system: import nixpkgs {
         inherit system;
         config = { allowUnfree = true; };
@@ -21,17 +15,25 @@
       pythonEnv = pkgs:
         let
           python = pkgs.python312.override {
-            packageOverrides = pySelf: pySuper:
-              pkgs.lib.mapAttrs (name: pkg:
-                if pkgs.lib.isDerivation pkg && pkg ? overridePythonAttrs
-                then pkg.overridePythonAttrs (_: {
-                  doCheck = false;
-                  doInstallCheck = false;
-                  nativeCheckInputs = [];
-                  checkInputs = [];
-                })
-                else pkg
-              ) pySuper;
+            # FastAPI and Pydantic pull heavy test-only dependency closures
+            # (Pydantic-extra-types, python-ulid, SciPy via Hypothesis/Pydantic
+            # extras). Disable only those package tests; all other Python
+            # libraries (including Agora's runtime libraries) are built from the
+            # pinned nixpkgs closure as normal. Agora's own tests still run.
+            packageOverrides = pySelf: pySuper: {
+              fastapi = pySuper.fastapi.overridePythonAttrs (_: {
+                doCheck = false;
+                doInstallCheck = false;
+                nativeCheckInputs = [];
+                checkInputs = [];
+              });
+              pydantic = pySuper.pydantic.overridePythonAttrs (_: {
+                doCheck = false;
+                doInstallCheck = false;
+                nativeCheckInputs = [];
+                checkInputs = [];
+              });
+            };
           };
         in
         python.withPackages (ps: with ps; [

@@ -68,7 +68,7 @@ nix develop
 nix flake check
 ```
 
-The flake pins Python dependencies, Node 24, kind, kubectl, Helm, Terraform, Ansible, shellcheck and test tooling. The pinned Python libraries are built without their upstream package test suites to keep the environment tractable; Agora's own tests still run in the flake check. Terraform is BSL-licensed, so the pinned nixpkgs import sets `allowUnfree` for the development shell. The Nix environment is validated in CI; see [docs/CI_CD.md](docs/CI_CD.md).
+The flake pins Python dependencies, Node 24, kind, kubectl, Helm, Terraform, Ansible, shellcheck and test tooling. FastAPI and Pydantic are built without their upstream test inputs (which otherwise pull heavy test-only extras such as pydantic-extra-types, python-ulid and SciPy); the rest of the Python closure comes from the pinned nixpkgs packages. Agora's own tests still run in the flake check. Terraform is BSL-licensed, so the pinned nixpkgs import sets `allowUnfree` for the development shell. The Nix environment is validated in CI; see [docs/CI_CD.md](docs/CI_CD.md).
 
 ## Real local chain run
 
