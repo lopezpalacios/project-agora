@@ -1,0 +1,152 @@
+{
+  "checked_at": "2026-12-19T17:35:36.814701+00:00",
+  "eas": {
+    "attestation_tx": "0x6c74a44ba01c2885e6fe0bd0219fce6133091df42bf48c18115aa085564d32ca",
+    "attestation_uid": "0x92865bf3b72addb3efa7827dd9351b4c18b57927ab5bff2af2709aa2188c6ee9",
+    "expiring_uid": "0xb12542c301cf3494ee4241e49b25dc0b36432308943076c02382a8e2719a6983",
+    "revoke": {
+      "backend": "EAS_ONCHAIN",
+      "revoked": true,
+      "transaction_hash": "0xb9af21623ce8b0d5d866c486575f1e25f54ae2668977a89a083ecf11c6b8d865",
+      "uid": "0x92865bf3b72addb3efa7827dd9351b4c18b57927ab5bff2af2709aa2188c6ee9"
+    },
+    "schema": "payment_instruction_validation",
+    "verify_after_expiry": {
+      "attester": "0x92B7A7808E2c814752E965AC4C2549ecE5978567",
+      "backend": "EAS_ONCHAIN",
+      "decoded_fields": {
+        "attestor": "orchestrator@node3",
+        "expiry": "1797701740",
+        "instructionHash": "0x996b23ecfe09668bfd339ae601bbef1c46cd207c439cdaee98f20f7ca9cf4109",
+        "issuingEntity": "LE-EUR-BC",
+        "policyVersion": "agora-poc-2026.1",
+        "previousAttestation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "recipient": "LE-CORP-A",
+        "timestamp": "1797701736",
+        "transactionId": "0x00d961ab8e56dd2138eed028dd089a6802a390900d43e2ed3782e44f340159af",
+        "validationPolicy": "agora-poc-2026.1"
+      },
+      "expiration_time": "1797701740",
+      "reasons": [
+        "expired"
+      ],
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "ref_uid": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "revocation_time": "0",
+      "schema_name": "payment_instruction_validation",
+      "schema_uid": "0x7394beda9b71b6803cbace35171af1def0c0c206808a257a828ec49cd4adf7da",
+      "uid": "0xb12542c301cf3494ee4241e49b25dc0b36432308943076c02382a8e2719a6983",
+      "valid": false
+    },
+    "verify_after_revoke": {
+      "attester": "0x92B7A7808E2c814752E965AC4C2549ecE5978567",
+      "backend": "EAS_ONCHAIN",
+      "decoded_fields": {
+        "attestor": "orchestrator@node3",
+        "expiry": "1797705336",
+        "instructionHash": "0x996b23ecfe09668bfd339ae601bbef1c46cd207c439cdaee98f20f7ca9cf4109",
+        "issuingEntity": "LE-EUR-BC",
+        "policyVersion": "agora-poc-2026.1",
+        "previousAttestation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "recipient": "LE-CORP-A",
+        "timestamp": "1797701736",
+        "transactionId": "0x45916aa7cd23457e477a3bf31d1c439d8779c76023d4423b16c546ff3a603581",
+        "validationPolicy": "agora-poc-2026.1"
+      },
+      "expiration_time": "1797705336",
+      "reasons": [
+        "revoked"
+      ],
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "ref_uid": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "revocation_time": "1797701738",
+      "schema_name": "payment_instruction_validation",
+      "schema_uid": "0x7394beda9b71b6803cbace35171af1def0c0c206808a257a828ec49cd4adf7da",
+      "uid": "0x92865bf3b72addb3efa7827dd9351b4c18b57927ab5bff2af2709aa2188c6ee9",
+      "valid": false
+    },
+    "verify_before_expiry": {
+      "attester": "0x92B7A7808E2c814752E965AC4C2549ecE5978567",
+      "backend": "EAS_ONCHAIN",
+      "decoded_fields": {
+        "attestor": "orchestrator@node3",
+        "expiry": "1797701740",
+        "instructionHash": "0x996b23ecfe09668bfd339ae601bbef1c46cd207c439cdaee98f20f7ca9cf4109",
+        "issuingEntity": "LE-EUR-BC",
+        "policyVersion": "agora-poc-2026.1",
+        "previousAttestation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "recipient": "LE-CORP-A",
+        "timestamp": "1797701736",
+        "transactionId": "0x00d961ab8e56dd2138eed028dd089a6802a390900d43e2ed3782e44f340159af",
+        "validationPolicy": "agora-poc-2026.1"
+      },
+      "expiration_time": "1797701740",
+      "reasons": [],
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "ref_uid": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "revocation_time": "0",
+      "schema_name": "payment_instruction_validation",
+      "schema_uid": "0x7394beda9b71b6803cbace35171af1def0c0c206808a257a828ec49cd4adf7da",
+      "uid": "0xb12542c301cf3494ee4241e49b25dc0b36432308943076c02382a8e2719a6983",
+      "valid": true
+    },
+    "verify_before_revoke": {
+      "attester": "0x92B7A7808E2c814752E965AC4C2549ecE5978567",
+      "backend": "EAS_ONCHAIN",
+      "decoded_fields": {
+        "attestor": "orchestrator@node3",
+        "expiry": "1797705336",
+        "instructionHash": "0x996b23ecfe09668bfd339ae601bbef1c46cd207c439cdaee98f20f7ca9cf4109",
+        "issuingEntity": "LE-EUR-BC",
+        "policyVersion": "agora-poc-2026.1",
+        "previousAttestation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "recipient": "LE-CORP-A",
+        "timestamp": "1797701736",
+        "transactionId": "0x45916aa7cd23457e477a3bf31d1c439d8779c76023d4423b16c546ff3a603581",
+        "validationPolicy": "agora-poc-2026.1"
+      },
+      "expiration_time": "1797705336",
+      "reasons": [],
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "ref_uid": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "revocation_time": "0",
+      "schema_name": "payment_instruction_validation",
+      "schema_uid": "0x7394beda9b71b6803cbace35171af1def0c0c206808a257a828ec49cd4adf7da",
+      "uid": "0x92865bf3b72addb3efa7827dd9351b4c18b57927ab5bff2af2709aa2188c6ee9",
+      "valid": true
+    }
+  },
+  "note": "Synthetic local PoC verification.",
+  "pente": {
+    "approve": {
+      "approver_identity": "eurCompliance@node1",
+      "group_id": "45c7ad00-5ab8-44eb-8ee3-c304b6ecd325",
+      "privacy_group_address": "0xbe8aea5ba538d00bdfaf13fee245eace21d891ba",
+      "success": true,
+      "transaction_hash": "0x77b824a76b5666551b5fb2b472974f8db5a3e29568fc458ccccff50639a52a7a",
+      "transaction_id": "18af8709-0c26-47d8-872c-552286d6b02c"
+    },
+    "group": {
+      "approval_contract": "0x6a8ea1e6ed7d2d83480528716718ec52e5c57f29",
+      "created_at": "2026-12-19T17:35:53.040Z",
+      "id": "45c7ad00-5ab8-44eb-8ee3-c304b6ecd325",
+      "members": [
+        "eurCompliance@node1",
+        "usdCompliance@node2"
+      ],
+      "name": "agora-real-fx-approval",
+      "privacy_group_address": "0xbe8aea5ba538d00bdfaf13fee245eace21d891ba",
+      "salt": "0xab02c8f77572da8b9bd2891ceb53b4e704adf00ddee594b2a7634419c98f10e3"
+    },
+    "member_read": {
+      "approved": true,
+      "group_id": "45c7ad00-5ab8-44eb-8ee3-c304b6ecd325",
+      "raw": {
+        "0": true
+      },
+      "reader_identity": "usdCompliance@node2"
+    },
+    "outsider_denied": true,
+    "outsider_error": "PD012502: Privacy group '0xab02c8f77572da8b9bd2891ceb53b4e704adf00ddee594b2a7634419c98f10e3' not found"
+  }
+}

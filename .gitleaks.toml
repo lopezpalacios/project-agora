@@ -1,0 +1,11 @@
+title = "Project Agora gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The value Ed25519PrivateKey is a Python type annotation, not a credential."
+regexTarget = "match"
+regexes = [
+  '''private_key:\s*Ed25519PrivateKey''',
+]

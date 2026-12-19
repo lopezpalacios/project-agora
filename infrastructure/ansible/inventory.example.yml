@@ -1,0 +1,28 @@
+all:
+  children:
+    headscale:
+      hosts:
+        agora-headscale:
+          ansible_host: 203.0.113.10
+          headscale_server_url: "http://203.0.113.10:8080"
+          headscale_base_domain: "agora.internal"
+    participants:
+      hosts:
+        agora-eur-bc:
+          ansible_host: 203.0.113.11
+          tailscale_tag: "tag:eur-bc"
+        agora-usd-bc:
+          ansible_host: 203.0.113.12
+          tailscale_tag: "tag:usd-bc"
+        agora-chf-bc:
+          ansible_host: 203.0.113.13
+          tailscale_tag: "tag:chf-bc"
+        agora-corporate-treasury:
+          ansible_host: 203.0.113.14
+          tailscale_tag: "tag:corporate"
+  vars:
+    ansible_user: agora
+    ansible_ssh_private_key_file: "~/.ssh/agora-staging"
+    headscale_server_url: "http://203.0.113.10:8080"
+    headscale_base_domain: "agora.internal"
+    headscale_preauth_key: "REPLACE_WITH_HEADSCALE_PREAUTH_KEY"

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security / sensitive disclosure
+    url: https://github.com/lopezpalacios/project-agora/security/advisories/new
+    about: Do not open public issues for secrets or sensitive vulnerabilities.

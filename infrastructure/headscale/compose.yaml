@@ -1,0 +1,20 @@
+services:
+  headscale:
+    image: ghcr.io/juanfont/headscale:v0.29.8
+    container_name: agora-headscale
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/run/headscale
+    command: serve
+    volumes:
+      - /opt/agora/headscale/config:/etc/headscale:ro
+      - /opt/agora/headscale/lib:/var/lib/headscale
+    ports:
+      - "8080:8080"
+      - "3478:3478/udp"
+    healthcheck:
+      test: ["CMD", "headscale", "health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

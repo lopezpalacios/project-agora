@@ -1,0 +1,98 @@
+---
+- name: Install base container runtime on Agora staging hosts
+  hosts: all
+  become: true
+  tasks:
+    - name: Install base packages
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - gnupg
+          - docker.io
+          - docker-compose-v2
+          - python3-docker
+        state: present
+        update_cache: true
+    - name: Enable and start Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        enabled: true
+        state: started
+
+- name: Deploy persistent Headscale coordination server
+  hosts: headscale
+  become: true
+  tasks:
+    - name: Create Headscale directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0750"
+      loop:
+        - /opt/agora/headscale/config
+        - /opt/agora/headscale/lib
+    - name: Render Headscale configuration
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../headscale/config.yaml.j2"
+        dest: /opt/agora/headscale/config/config.yaml
+        owner: root
+        group: root
+        mode: "0640"
+    - name: Install ACL policy
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../headscale/acl.hujson"
+        dest: /opt/agora/headscale/config/acl.hujson
+        owner: root
+        group: root
+        mode: "0640"
+    - name: Install Headscale Compose file
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../headscale/compose.yaml"
+        dest: /opt/agora/headscale/compose.yaml
+        owner: root
+        group: root
+        mode: "0640"
+    - name: Start Headscale
+      ansible.builtin.command:
+        cmd: docker compose -f /opt/agora/headscale/compose.yaml up -d
+        creates: /opt/agora/headscale/headscale.started
+    - name: Record Headscale start marker
+      ansible.builtin.copy:
+        content: "started\n"
+        dest: /opt/agora/headscale/headscale.started
+        owner: root
+        group: root
+        mode: "0640"
+
+- name: Join participant hosts to the private tailnet
+  hosts: participants
+  become: true
+  tasks:
+    - name: Install Tailscale repository key
+      ansible.builtin.get_url:
+        url: https://pkgs.tailscale.com/stable/ubuntu/noble.noarmor.gpg
+        dest: /usr/share/keyrings/tailscale-archive-keyring.gpg
+        mode: "0644"
+    - name: Install Tailscale repository
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/ubuntu noble main"
+        filename: tailscale
+        update_cache: true
+    - name: Install Tailscale client
+      ansible.builtin.apt:
+        name: tailscale
+        state: present
+    - name: Join the private tailnet
+      ansible.builtin.command:
+        cmd: >-
+          tailscale up
+          --login-server={{ headscale_server_url }}
+          --authkey={{ headscale_preauth_key }}
+          --hostname={{ inventory_hostname }}
+          --advertise-tags={{ tailscale_tag }}
+          --accept-dns=false
+      no_log: true
+      when: headscale_preauth_key is defined and headscale_preauth_key != "REPLACE_WITH_HEADSCALE_PREAUTH_KEY"

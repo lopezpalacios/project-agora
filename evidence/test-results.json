@@ -1,0 +1,9 @@
+{
+  "completed_at": "2026-12-19T17:55:19.654520+00:00",
+  "errors": 0,
+  "exit_code": 0,
+  "failures": 0,
+  "junit": "evidence/runtime/test-results/pytest.xml",
+  "skipped": 0,
+  "tests": 111
+}
