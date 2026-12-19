@@ -106,7 +106,7 @@ nix develop
 nix flake check
 ```
 
-The dev shell provides Python and pinned package dependencies, Node 24, Kubernetes/Helm tooling, Terraform, Ansible, shellcheck and test tools. The flake disables upstream tests only for FastAPI and Pydantic, whose test inputs pull unrelated heavy closures and an upstream test failure; library sources are unmodified and Agora's own tests still run. This is disclosed in [BUILD_STATUS.md](BUILD_STATUS.md).
+The dev shell provides Python and pinned package dependencies, Node 24, Kubernetes/Helm tooling, Terraform, shellcheck and test tools. Ansible is installed and validated in the infrastructure CI job rather than in the Nix shell because the nixpkgs Ansible wrapper exports a conflicting Python 3.14 path. The flake disables upstream tests only for FastAPI and Pydantic, whose test inputs pull unrelated heavy closures and an upstream test failure; library sources are unmodified and Agora's own tests still run. This is disclosed in [BUILD_STATUS.md](BUILD_STATUS.md).
 
 ## Stopping the local lab
 

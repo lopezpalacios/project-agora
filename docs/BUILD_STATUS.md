@@ -81,7 +81,7 @@ The requested test-scenario mapping, including the partial coverage items, is in
 
 ### Nix
 
-The repository has a pinned `flake.nix`/`flake.lock` dev shell with pinned Python/Node/Kubernetes/Terraform/Ansible tooling and two checks (`python-tests`, `shell-syntax`). FastAPI and Pydantic are built without their upstream test inputs at the pinned nixpkgs revision; this avoids heavyweight test-only closures (pydantic-extra-types, python-ulid and SciPy) and an upstream `python-ulid` test failure. Library sources are unchanged, the rest of the Python closure uses the pinned nixpkgs packages, and Agora's own tests still run in the flake check. This is disclosed in the flake and in [DECISIONS.md](DECISIONS.md).
+The repository has a pinned `flake.nix`/`flake.lock` dev shell with pinned Python/Node/Kubernetes/Terraform tooling and two checks (`python-tests`, `shell-syntax`). FastAPI and Pydantic are built without their upstream test inputs at the pinned nixpkgs revision; this avoids heavyweight test-only closures (pydantic-extra-types, python-ulid and SciPy) and an upstream `python-ulid` test failure. Library sources are unchanged, the rest of the Python closure uses the pinned nixpkgs packages, and Agora's own tests still run in the flake check. This is disclosed in the flake and in [DECISIONS.md](DECISIONS.md).
 
 ### CI
 

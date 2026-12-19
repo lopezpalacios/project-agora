@@ -56,7 +56,10 @@
         pkgs.kubectl
         pkgs.kubernetes-helm
         pkgs.terraform
-        pkgs.ansible
+        # Ansible is intentionally not included: the nixpkgs ansible wrapper
+        # exports a Python 3.14 PYTHONPATH that shadows Agora's Python 3.12
+        # libraries. The pinned Ansible syntax check runs in the infrastructure
+        # CI job instead (and can be installed separately for local use).
         pkgs.bash
         pkgs.coreutils
         pkgs.gnumake
