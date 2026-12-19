@@ -1,5 +1,11 @@
 /* Compile the pinned Paladin Atom/AtomFactory contracts and the Agora Pente
  * approval registry using the same Solidity settings as Paladin v1.0.0.
+ *
+ * The compiled artifacts needed by the bridge are committed under ../../artifacts.
+ * To regenerate them, install the pinned compiler tooling deliberately:
+ *   npm install --no-save solc@0.8.30 @openzeppelin/contracts@5.3.0 \
+ *       @openzeppelin/contracts-upgradeable@5.3.0
+ * then run: node scripts/compile-contracts.cjs
  */
 const fs = require("fs");
 const path = require("path");

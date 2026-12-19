@@ -26,4 +26,18 @@ export const NODES: Record<string, NodeEndpoints> = {
   node3: { http: "http://127.0.0.1:31748", ws: "ws://127.0.0.1:31749", besu: "http://127.0.0.1:31745" },
   node4: { http: "http://127.0.0.1:31848", ws: "ws://127.0.0.1:31849", besu: "http://127.0.0.1:31845" },
 };
-export const BESU_RPC_URL = process.env.AGORA_BESU_RPC_URL || NODES.node1.besu;
+const PALADIN_HOST = process.env.AGORA_PALADIN_HOST || "127.0.0.1";
+export const NODE_URLS: Record<string, NodeEndpoints> = Object.fromEntries(
+  Object.entries(NODES).map(([name, endpoints]) => [
+    name,
+    {
+      http: endpoints.http.replace("127.0.0.1", PALADIN_HOST),
+      ws: endpoints.ws.replace("127.0.0.1", PALADIN_HOST),
+      besu: endpoints.besu.replace("127.0.0.1", PALADIN_HOST),
+    },
+  ]),
+);
+export const BESU_RPC_URL =
+  process.env.AGORA_BESU_RPC_URL || NODE_URLS.node1.besu;
+
+// The constants above document the fixed local ports. Runtime code uses NODE_URLS.

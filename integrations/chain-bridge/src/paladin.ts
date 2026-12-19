@@ -1,13 +1,13 @@
 import PaladinClient, { TransactionType } from "@lfdecentralizedtrust/paladin-sdk";
 import { ethers } from "ethers";
-import { NODES, BESU_RPC_URL, TIMEOUT_MS } from "./config";
+import { NODE_URLS, BESU_RPC_URL, TIMEOUT_MS } from "./config";
 
 const clientCache = new Map<string, any>();
 let providerCache: ethers.JsonRpcProvider | undefined;
 
 export function identityNode(identity: string): string {
   const match = /@(node\d+)$/.exec(identity);
-  if (!match || !NODES[match[1]]) {
+  if (!match || !NODE_URLS[match[1]]) {
     throw new Error(`identity must end with a known @nodeN suffix: ${identity}`);
   }
   return match[1];
@@ -16,7 +16,7 @@ export function identityNode(identity: string): string {
 export function clientForNode(node: string): any {
   const existing = clientCache.get(node);
   if (existing) return existing;
-  const endpoints = NODES[node];
+  const endpoints = NODE_URLS[node];
   if (!endpoints) throw new Error(`unknown Paladin node: ${node}`);
   const client = new PaladinClient({ url: endpoints.http });
   clientCache.set(node, client);

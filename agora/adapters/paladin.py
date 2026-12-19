@@ -92,8 +92,8 @@ class PaladinNotoAdapter:
         external_ref: str | None,
         metadata: dict[str, Any] | None = None,
     ) -> TokenOperation:
-        existing = self.store.query_one(
-            "SELECT payload_json FROM token_operations WHERE correlation_id=? AND legal_issuer_id=? "
+        row = self.store.query_one(
+            "SELECT * FROM token_operations WHERE correlation_id=? AND legal_issuer_id=? "
             "AND operation=? AND COALESCE(source_account_id,'')=? AND "
             "COALESCE(destination_account_id,'')=? AND amount_minor=? AND status='CONFIRMED'",
             (
@@ -105,23 +105,7 @@ class PaladinNotoAdapter:
                 amount_minor,
             ),
         )
-        if existing:
-            # Reconstruct from the row if it was created by this adapter.
-            from agora.models import TokenOperation
-
-            row = self.store.query_one(
-                "SELECT * FROM token_operations WHERE correlation_id=? AND legal_issuer_id=? "
-                "AND operation=? AND COALESCE(source_account_id,'')=? AND "
-                "COALESCE(destination_account_id,'')=? AND amount_minor=? AND status='CONFIRMED'",
-                (
-                    correlation_id,
-                    issuer_id,
-                    operation,
-                    source_account_id or "",
-                    destination_account_id or "",
-                    amount_minor,
-                ),
-            )
+        if row:
             return TokenOperation(
                 id=row["id"],
                 correlation_id=row["correlation_id"],

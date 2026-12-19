@@ -165,10 +165,10 @@ class FundService:
                 details={"scope": scope, "idempotency_key": key},
             )
         response = existing["response"]
-        if response.get("status") == "IN_PROGRESS":
+        if response.get("status") in {"IN_PROGRESS", "FAILED_NEEDS_RECONCILIATION"}:
             raise ConflictError(
-                "a previous fund operation is in progress; reconcile before retrying",
-                details={"transaction_id": response.get("transaction_id")},
+                "a previous fund operation is in progress or failed and requires reconciliation",
+                details={"status": response.get("status"), "transaction_id": response.get("transaction_id")},
             )
         response["idempotent_replay"] = True
         return response

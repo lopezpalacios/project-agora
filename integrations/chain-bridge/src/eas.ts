@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { ethers } from "ethers";
-import { EAS__factory, SchemaRegistry__factory } from "@ethereum-attestation-service/eas-contracts";
+import EASArtifact from "../artifacts/EAS.json";
+import SchemaRegistryArtifact from "../artifacts/SchemaRegistry.json";
 import { SCHEMAS_PATH } from "./config";
 import { loadState, saveState, EasRecord } from "./state";
 import {
@@ -44,11 +45,11 @@ function schemaUid(schema: string): string {
 }
 
 function registryContract(address: string): ethers.Contract {
-  return new ethers.Contract(address, SchemaRegistry__factory.abi, getProvider());
+  return new ethers.Contract(address, SchemaRegistryArtifact.abi, getProvider());
 }
 
 function easContract(address: string): ethers.Contract {
-  return new ethers.Contract(address, EAS__factory.abi, getProvider());
+  return new ethers.Contract(address, EASArtifact.abi, getProvider());
 }
 
 export async function ensureEas(adminIdentity: string): Promise<EasRecord & { schemas: string[] }> {
@@ -57,15 +58,15 @@ export async function ensureEas(adminIdentity: string): Promise<EasRecord & { sc
   if (!record) {
     const registryReceipt = await deployPublic(
       adminIdentity,
-      SchemaRegistry__factory.abi,
-      SchemaRegistry__factory.bytecode,
+      SchemaRegistryArtifact.abi,
+      SchemaRegistryArtifact.bytecode,
       {},
     );
     if (!registryReceipt.contractAddress) throw new Error("SchemaRegistry deployment returned no address");
     const easReceipt = await deployPublic(
       adminIdentity,
-      EAS__factory.abi,
-      EAS__factory.bytecode,
+      EASArtifact.abi,
+      EASArtifact.bytecode,
       { registry: registryReceipt.contractAddress },
     );
     if (!easReceipt.contractAddress) throw new Error("EAS deployment returned no address");
@@ -88,7 +89,7 @@ export async function ensureEas(adminIdentity: string): Promise<EasRecord & { sc
       record.schema_uids[schema.name] = uid;
       continue;
     }
-    await callPublic(adminIdentity, SchemaRegistry__factory.abi, "register", record.schema_registry, {
+    await callPublic(adminIdentity, SchemaRegistryArtifact.abi, "register", record.schema_registry, {
       schema: schema.schema,
       resolver: ethers.ZeroAddress,
       revocable: true,
@@ -152,7 +153,7 @@ export async function attestEvidence(request: {
     }
   }
   const expiration = Number(request.fields.expiry);
-  const receipt = await callPublic(request.attester_identity, EAS__factory.abi, "attest", infrastructure.eas, {
+  const receipt = await callPublic(request.attester_identity, EASArtifact.abi, "attest", infrastructure.eas, {
     request: {
       schema: uid,
       data: {
@@ -166,7 +167,7 @@ export async function attestEvidence(request: {
     },
   });
   if (!receipt.success) throw new Error("EAS attestation transaction failed");
-  const events = await eventsFromTransaction(receipt.transactionHash, EAS__factory.abi);
+  const events = await eventsFromTransaction(receipt.transactionHash, EASArtifact.abi);
   const attested = events.find((event) => event.name === "Attested");
   if (!attested) throw new Error("EAS Attested event not found");
   return {
@@ -252,7 +253,7 @@ export async function revokeEvidence(request: {
   if (String(address).toLowerCase() !== String(attestation.attester).toLowerCase()) {
     throw new Error("only the original attester identity can revoke this EAS attestation");
   }
-  const receipt = await callPublic(request.attester_identity, EAS__factory.abi, "revoke", state.eas.eas, {
+  const receipt = await callPublic(request.attester_identity, EASArtifact.abi, "revoke", state.eas.eas, {
     request: {
       schema: attestation.schema,
       data: { uid: request.uid, value: 0 },
