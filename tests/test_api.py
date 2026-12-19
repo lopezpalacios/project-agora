@@ -166,3 +166,42 @@ def test_unknown_actor_token_is_rejected(app):
     )
     assert response.status_code == 401
     assert response.json()["error"]["code"] == "AUTHENTICATION_REQUIRED"
+
+
+def test_iso20022_gateway_ingests_and_retrieves_an_official_fixture(app):
+    from pathlib import Path
+
+    client = _client(app)
+    auditor = _token(app, "ACT-AUDITOR")
+    corporate = _token(app, "ACT-CORP-A")
+    xml = Path("tests/fixtures/iso/pain.001.001.09.valid.xml").read_text()
+    denied = client.post(
+        "/iso20022/messages",
+        headers=_auth(corporate),
+        json={"xml": xml, "direction": "INBOUND"},
+    )
+    assert denied.status_code == 403
+    ingested = client.post(
+        "/iso20022/messages",
+        headers=_auth(auditor),
+        json={"xml": xml, "direction": "INBOUND"},
+    )
+    assert ingested.status_code == 200, ingested.text
+    result = ingested.json()
+    assert result["message_type"] == "pain.001.001.09"
+    assert result["accepted"] is True
+    assert result["validation"]["xsd_ok"] is True
+    assert result["validation"]["business_ok"] is True
+    assert result["validation"]["official_scheme_validation"] is False
+    record_id = result["record_id"]
+    fetched = client.get(f"/iso20022/messages/{record_id}", headers=_auth(auditor))
+    assert fetched.status_code == 200
+    assert fetched.json()["msg_type"] == "pain.001.001.09"
+    lifecycle = client.get(f"/iso20022/messages/{record_id}/lifecycle", headers=_auth(auditor))
+    assert lifecycle.status_code == 200
+    assert lifecycle.json()["message_type"] == "pain.001.001.09"
+    assert lifecycle.json()["status"] == "VALIDATED"
+    correlation = result["correlation_id"]
+    correlated = client.get(f"/iso20022/correlations/{correlation}", headers=_auth(auditor))
+    assert correlated.status_code == 200
+    assert [message["msg_type"] for message in correlated.json()] == ["pain.001.001.09"]
