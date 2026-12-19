@@ -6,20 +6,24 @@
   outputs = { self, nixpkgs }:
     let
       systems = [ "aarch64-darwin" "x86_64-linux" "aarch64-linux" ];
-      # Build the pinned Python libraries without running every upstream
-      # package's own test suite. Those test closures include unrelated heavy
-      # packages (for example SciPy via Pydantic's optional test dependencies)
-      # and at this nixpkgs revision python-ulid's test fails upstream. The
-      # library sources are unchanged; Agora's own tests still run in the flake
-      # check and via the dev shell.
+      # nixpkgs' interpreter package sets are only affected by packageOverrides,
+      # not by replacing pkgs.python312Packages. Build dependency libraries without
+      # running every upstream package's own test suite: those test closures include
+      # unrelated heavy packages (SciPy through Pydantic's optional test inputs) and
+      # an upstream python-ulid test failure at this revision. Library sources are
+      # unchanged; Agora's own tests still run in the flake check and dev shell.
       nixpkgsFor = system: import nixpkgs {
         inherit system;
         config = { allowUnfree = true; };
-        overlays = [
-          (final: prev: {
-            python312Packages = prev.python312Packages.overrideScope (pyFinal: pyPrev:
-              prev.lib.mapAttrs (_: pkg:
-                if prev.lib.isDerivation pkg && pkg ? overridePythonAttrs
+      };
+      forAllSystems = f: nixpkgs.lib.genAttrs systems (system:
+        f (nixpkgsFor system));
+      pythonEnv = pkgs:
+        let
+          python = pkgs.python312.override {
+            packageOverrides = pySelf: pySuper:
+              pkgs.lib.mapAttrs (name: pkg:
+                if pkgs.lib.isDerivation pkg && pkg ? overridePythonAttrs
                 then pkg.overridePythonAttrs (_: {
                   doCheck = false;
                   doInstallCheck = false;
@@ -27,14 +31,10 @@
                   checkInputs = [];
                 })
                 else pkg
-              ) pyPrev);
-          })
-        ];
-      };
-      forAllSystems = f: nixpkgs.lib.genAttrs systems (system:
-        f (nixpkgsFor system));
-      pythonEnv = pkgs:
-        pkgs.python312.withPackages (ps: with ps; [
+              ) pySuper;
+          };
+        in
+        python.withPackages (ps: with ps; [
           cryptography
           fastapi
           httpx
