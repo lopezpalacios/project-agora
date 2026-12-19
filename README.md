@@ -24,7 +24,7 @@ Project Agorá is an independent engineering exercise using public technology. I
 | Four-node corporate topology | **UNVERIFIED locally**; 3-node OrbStack lab used, corporate identities co-located on node 3 | [docs/NETWORK_TOPOLOGY.md](docs/NETWORK_TOPOLOGY.md) |
 | DigitalOcean, Headscale and Ansible staging | **PROPOSED / UNVERIFIED**; Terraform, Headscale and Ansible definitions are present and validated, but not applied | [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md) |
 | Nix development environment | **VALIDATED** by the Nix flake checks in CI | [flake.nix](flake.nix), [docs/CI_CD.md](docs/CI_CD.md) |
-| CI and protected staging workflow | **DEFINED** and run on this pull request | [.github/workflows](.github/workflows) |
+| CI and protected staging workflow | **DEFINED** and runs on pull request #22 | [.github/workflows](.github/workflows) |
 
 ## Important boundaries
 

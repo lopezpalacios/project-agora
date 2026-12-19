@@ -8,7 +8,7 @@
 ./scripts/test/all.sh
 .venv/bin/ruff check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
 .venv/bin/ruff format --check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
-.venv/bin/python scripts/verify/environment.sh
+./scripts/verify/environment.sh
 .venv/bin/python scripts/verify/iso_schemas.py
 ```
 

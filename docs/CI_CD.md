@@ -75,7 +75,7 @@ The repository uses a feature branch and a pull request; direct work on `main` i
 - `main` protected: pull request required; force pushes and deletion blocked; required status checks are the seven CI jobs above;
 - required reviewers for the `staging` environment;
 - Actions default token permissions restricted to read;
-- secret scanning/push protection where available.
+- secret scanning and push protection enabled (public repository), plus Dependabot security updates.
 
 The exact required check names are the human-readable job names shown in `ci.yml`. The PR must be green before merge.
 
@@ -86,7 +86,7 @@ The exact required check names are the human-readable job names shown in `ci.yml
 .venv/bin/ruff check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
 .venv/bin/ruff format --check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
 .venv/bin/python scripts/verify/iso_schemas.py
-.venv/bin/python scripts/verify/environment.sh
+./scripts/verify/environment.sh
 
 cd integrations/chain-bridge
 npm ci --no-audit --no-fund

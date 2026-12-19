@@ -1,7 +1,7 @@
 # Build status and evidence
 
 **Snapshot date:** 2026-12-19 (Europe/Lisbon).
-**Branch:** `feat/m0-m2-local-network-and-booking-centres`. **Pull request / CI run:** see the repository pull request; this file is updated with the final CI result before merge.
+**Branch:** `feat/m0-m2-local-network-and-booking-centres`. **Pull request:** [#22](https://github.com/lopezpalacios/project-agora/pull/22). **CI:** the required checks on that pull request are the hosted verification result.
 **Tests at snapshot:** 111 passed, 0 failed, 0 skipped (local Python suite). Real-chain verification: recorded and `MATCHED`.
 
 This document separates what is implemented and verified from what is simulated, proposed or unverified. A passing local test is not evidence of production readiness.
@@ -28,7 +28,7 @@ This document separates what is implemented and verified from what is simulated,
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Technology verification and constraints | **Complete locally.** Versions and upstream APIs verified by execution; no invented APIs. |
-| M1 | Reproducible local environment | **Mostly complete.** OrbStack 3-node devnet, local bridge, pinned Python/Node deps, containers, Nix. The original 4-node kind attempt was unstable and is not claimed. Hosted CI is the remaining gate. |
+| M1 | Reproducible local environment | **Mostly complete.** OrbStack 3-node devnet, local bridge, pinned Python/Node deps, containers, Nix. The original 4-node kind attempt was unstable and is not claimed. Hosted CI validation is defined on the pull request. |
 | M2 | Booking centres and Noto deposit tokens | **Partial / verified.** Three legal issuers own separate Noto tokens on the shared ledger; real mint/transfer and reconciliation verified. Independent legal-entity operations and a separate fourth corporate cluster are not verified. Cross-booking-centre same-currency is a participant-centre routing distinction, not two same-currency legal issuers. |
 | M3 | Corporate, treasury and payments | **Complete for the PoC.** Same-currency, FX, quote/accept, controls, API, idempotency, runbook and tests. |
 | M4 | Compliance and EAS | **PoC complete.** Deterministic synthetic compliance, manual overrides, real EAS attestations and lifecycle checks; no production compliance or regulatory rulebook. |
@@ -81,11 +81,11 @@ The requested test-scenario mapping, including the partial coverage items, is in
 
 ### Nix
 
-The repository has a pinned `flake.nix`/`flake.lock` dev shell with pinned Python/Node/Kubernetes/Terraform/Ansible tooling and two checks (`python-tests`, `shell-syntax`). The pinned Python dependency libraries are built without their upstream package test suites; this avoids unrelated heavyweight test closures (SciPy via Pydantic's optional test dependencies) and an upstream `python-ulid` test failure at the pinned nixpkgs revision. Library sources are unchanged and Agora's own tests still run in the flake check. This is disclosed in the flake and in [DECISIONS.md](DECISIONS.md). The final Nix check result for this pull request is recorded in the PR's CI checks.
+The repository has a pinned `flake.nix`/`flake.lock` dev shell with pinned Python/Node/Kubernetes/Terraform/Ansible tooling and two checks (`python-tests`, `shell-syntax`). The pinned Python dependency libraries are built without their upstream package test suites; this avoids unrelated heavyweight test closures (SciPy via Pydantic's optional test dependencies) and an upstream `python-ulid` test failure at the pinned nixpkgs revision. Library sources are unchanged and Agora's own tests still run in the flake check. This is disclosed in the flake and in [DECISIONS.md](DECISIONS.md). The Nix check result for this pull request is recorded in the PR's CI checks.
 
 ### CI
 
-The workflows in `.github/workflows` are the hosted verification gate: lint/shellcheck/docs/ISO provenance, Python tests, bridge build and audit, Nix checks/tests, secret and dependency scans, Terraform/Ansible validation, and container builds. The container job depends on the lint/test jobs. Real-chain verification remains manual/recorded. The release workflow is tag-only; the staging workflow is manual and protected. Final check results are visible on the pull request.
+The workflows in `.github/workflows` are the hosted verification gate: lint/shellcheck/docs/ISO provenance, Python tests, bridge build and audit, Nix checks/tests, secret and dependency scans, Terraform/Ansible validation, and container builds. The container job depends on the lint/test jobs. Real-chain verification remains manual/recorded. The release workflow is tag-only; the staging workflow is manual and protected. Final check results are visible on pull request #22.
 
 ## Known limitations and remaining work
 
