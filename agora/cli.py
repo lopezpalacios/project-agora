@@ -51,9 +51,10 @@ def cmd_token_issue(args) -> int:
 
 
 def cmd_serve(args) -> int:
-    if args.host not in LOOPBACK_HOSTS:
+    if args.host not in LOOPBACK_HOSTS and not args.allow_non_loopback:
         print(
-            "Refusing to bind a non-loopback address. This PoC has no production IAM or TLS boundary.",
+            "Refusing to bind a non-loopback address without --allow-non-loopback. "
+            "This PoC has no production IAM or TLS boundary.",
             file=sys.stderr,
         )
         return 2
@@ -205,6 +206,11 @@ def build_parser() -> argparse.ArgumentParser:
     serve = sub.add_parser("serve", help="run the localhost API")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument(
+        "--allow-non-loopback",
+        action="store_true",
+        help="explicitly allow binding outside loopback (container/private-network use only)",
+    )
     serve.set_defaults(func=cmd_serve)
 
     reconcile = sub.add_parser("reconcile", help="run a full reconciliation")

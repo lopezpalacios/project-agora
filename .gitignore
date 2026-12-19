@@ -25,10 +25,11 @@ htmlcov/
 *.log
 evidence/runtime/
 network/.runtime/
-infra/terraform/.terraform/
-infra/terraform/*.tfstate
-infra/terraform/*.tfstate.*
-infra/terraform/terraform.tfvars
-infra/ansible/*.retry
+infrastructure/terraform/.terraform/
+infrastructure/terraform/*.tfstate
+infrastructure/terraform/*.tfstate.*
+infrastructure/terraform/terraform.tfvars
+infrastructure/terraform/backend.tf
+infrastructure/ansible/*.retry
 .infisical/
 .DS_Store

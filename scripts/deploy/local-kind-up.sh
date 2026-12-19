@@ -15,7 +15,8 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! kind get clusters | grep -qx agora; then
+clusters="$(kind get clusters 2>/dev/null || true)"
+if ! grep -qx agora <<<"$clusters"; then
   kind create cluster --name agora --config network/besu/kind-config.yaml
 fi
 kubectl wait --for=condition=Ready nodes --all --timeout=180s

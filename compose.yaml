@@ -1,0 +1,46 @@
+services:
+  agora-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: project-agora-api:local
+    environment:
+      AGORA_TOKEN_ADAPTER: ${AGORA_TOKEN_ADAPTER:-simulated}
+      AGORA_EVIDENCE_BACKEND: ${AGORA_EVIDENCE_BACKEND:-local}
+      AGORA_BRIDGE_URL: ${AGORA_BRIDGE_URL:-http://agora-chain-bridge:31900}
+      AGORA_BRIDGE_TOKEN: ${AGORA_BRIDGE_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - agora-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 20s
+      timeout: 4s
+      retries: 3
+    restart: unless-stopped
+
+  agora-chain-bridge:
+    profiles: ["real-chain"]
+    build:
+      context: .
+      dockerfile: Dockerfile.bridge
+    image: project-agora-chain-bridge:local
+    environment:
+      AGORA_BRIDGE_HOST: 0.0.0.0
+      AGORA_BRIDGE_PORT: 31900
+      AGORA_BRIDGE_TOKEN: ${AGORA_BRIDGE_TOKEN:-}
+      AGORA_PALADIN_HOST: ${AGORA_PALADIN_HOST:-host.docker.internal}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:31900:31900"
+    volumes:
+      - agora-bridge-state:/data
+    restart: unless-stopped
+
+volumes:
+  agora-data:
+  agora-bridge-state:
