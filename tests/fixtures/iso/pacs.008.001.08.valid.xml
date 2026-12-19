@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+  <FIToFICstmrCdtTrf>
+    <GrpHdr>
+      <MsgId>AGORA-PACS008-0001</MsgId>
+      <CreDtTm>2026-12-19T10:10:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <CtrlSum>12500.50</CtrlSum>
+      <SttlmInf>
+        <SttlmMtd>CLRG</SttlmMtd>
+      </SttlmInf>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <InstrId>AGORA-INSTR-0001</InstrId>
+        <EndToEndId>AGORA-E2E-20261219-0001</EndToEndId>
+        <TxId>AGORA-TXN-20261219-0001</TxId>
+        <UETR>2b0f0f3e-6d5c-4e7a-9b1d-1f2a3b4c5d6e</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="EUR">12500.50</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-12-20</IntrBkSttlmDt>
+      <ChrgBr>SLEV</ChrgBr>
+      <Dbtr>
+        <Nm>SYNTHETIC CORPORATE A</Nm>
+      </Dbtr>
+      <DbtrAcct>
+        <Id>
+          <IBAN>DE89370400440532013000</IBAN>
+        </Id>
+        <Ccy>EUR</Ccy>
+      </DbtrAcct>
+      <DbtrAgt>
+        <FinInstnId>
+          <BICFI>DEUTDEFFXXX</BICFI>
+        </FinInstnId>
+      </DbtrAgt>
+      <CdtrAgt>
+        <FinInstnId>
+          <BICFI>BNPAFRPPXXX</BICFI>
+        </FinInstnId>
+      </CdtrAgt>
+      <Cdtr>
+        <Nm>SYNTHETIC CORPORATE D</Nm>
+      </Cdtr>
+      <CdtrAcct>
+        <Id>
+          <IBAN>FR7630006000011234567890189</IBAN>
+        </Id>
+        <Ccy>EUR</Ccy>
+      </CdtrAcct>
+      <RmtInf>
+        <Ustrd>SYNTHETIC INVOICE 2026-0001</Ustrd>
+      </RmtInf>
+    </CdtTrfTxInf>
+  </FIToFICstmrCdtTrf>
+</Document>

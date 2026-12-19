@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-agora"
+version = "0.1.0"
+description = "Project Agora: institutional multi-currency tokenised commercial bank deposit network proof of concept"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "Project Agora contributors"}]
+dependencies = [
+  "cryptography==46.0.7",
+  "fastapi==0.168.3",
+  "lxml==6.2.1",
+  "pydantic==2.14.4",
+  "PyYAML==6.0.5",
+  "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx==0.29.0",
+  "pytest==9.2.0",
+  "ruff==0.15.6",
+]
+
+[project.scripts]
+agora = "agora.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agora*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "integration: requires local services or infrastructure",
+  "real_paladin: requires a running Paladin devnet",
+  "network: outbound network access",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", ".tools", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

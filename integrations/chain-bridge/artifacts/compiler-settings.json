@@ -1,0 +1,25 @@
+{
+  "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "viaIR": true,
+    "evmVersion": "shanghai",
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode.object"
+        ]
+      }
+    }
+  },
+  "sources": [
+    "external/Atom.sol",
+    "external/AtomFactory.sol",
+    "contracts/PrivateApprovalRegistry.sol"
+  ],
+  "paladinTag": "v1.0.0"
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.004.001.09">
+  <PmtRtr>
+    <GrpHdr>
+      <MsgId>AGORA-PACS004-0001</MsgId>
+      <CreDtTm>2026-12-19T10:25:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <SttlmInf>
+        <SttlmMtd>CLRG</SttlmMtd>
+      </SttlmInf>
+    </GrpHdr>
+    <OrgnlGrpInf>
+      <OrgnlMsgId>AGORA-PACS008-0001</OrgnlMsgId>
+      <OrgnlMsgNmId>pacs.008.001.08</OrgnlMsgNmId>
+      <OrgnlCreDtTm>2026-12-19T10:10:00Z</OrgnlCreDtTm>
+    </OrgnlGrpInf>
+    <TxInf>
+      <RtrId>AGORA-RETURN-0001</RtrId>
+      <OrgnlEndToEndId>AGORA-E2E-20261219-0001</OrgnlEndToEndId>
+      <OrgnlTxId>AGORA-TXN-20261219-0001</OrgnlTxId>
+      <OrgnlUETR>2b0f0f3e-6d5c-4e7a-9b1d-1f2a3b4c5d6e</OrgnlUETR>
+      <RtrdIntrBkSttlmAmt Ccy="EUR">12500.50</RtrdIntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-12-20</IntrBkSttlmDt>
+      <RtrRsnInf>
+        <Rsn>
+          <Cd>AC04</Cd>
+        </Rsn>
+        <AddtlInf>SYNTHETIC RETURN</AddtlInf>
+      </RtrRsnInf>
+    </TxInf>
+  </PmtRtr>
+</Document>

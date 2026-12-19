@@ -1,0 +1,40 @@
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+name: agora
+nodes:
+- role: control-plane
+  kubeadmConfigPatches:
+  - |
+    kind: KubeletConfiguration
+    apiVersion: kubelet.config.k8s.io/v1beta1
+    containerLogMaxSize: "100Mi"
+  extraPortMappings:
+  # Node 1: EUR booking centre
+  - {containerPort: 31545, hostPort: 31545, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31546, hostPort: 31546, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31547, hostPort: 31547, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31548, hostPort: 31548, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31549, hostPort: 31549, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31550, hostPort: 31550, listenAddress: "127.0.0.1", protocol: tcp}
+  # Node 2: USD booking centre
+  - {containerPort: 31645, hostPort: 31645, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31646, hostPort: 31646, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31647, hostPort: 31647, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31648, hostPort: 31648, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31649, hostPort: 31649, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31650, hostPort: 31650, listenAddress: "127.0.0.1", protocol: tcp}
+  # Node 3: CHF booking centre
+  - {containerPort: 31745, hostPort: 31745, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31746, hostPort: 31746, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31747, hostPort: 31747, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31748, hostPort: 31748, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31749, hostPort: 31749, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31750, hostPort: 31750, listenAddress: "127.0.0.1", protocol: tcp}
+  # Node 4: corporate treasury participant environment
+  - {containerPort: 31845, hostPort: 31845, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31846, hostPort: 31846, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31847, hostPort: 31847, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31848, hostPort: 31848, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31849, hostPort: 31849, listenAddress: "127.0.0.1", protocol: tcp}
+  - {containerPort: 31850, hostPort: 31850, listenAddress: "127.0.0.1", protocol: tcp}
+- role: worker

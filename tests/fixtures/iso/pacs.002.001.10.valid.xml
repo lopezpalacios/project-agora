@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.10">
+  <FIToFIPmtStsRpt>
+    <GrpHdr>
+      <MsgId>AGORA-PACS002-0001</MsgId>
+      <CreDtTm>2026-12-19T10:20:00Z</CreDtTm>
+    </GrpHdr>
+    <OrgnlGrpInfAndSts>
+      <OrgnlMsgId>AGORA-PACS008-0001</OrgnlMsgId>
+      <OrgnlMsgNmId>pacs.008.001.08</OrgnlMsgNmId>
+      <OrgnlCreDtTm>2026-12-19T10:10:00Z</OrgnlCreDtTm>
+      <GrpSts>ACSP</GrpSts>
+    </OrgnlGrpInfAndSts>
+    <TxInfAndSts>
+      <StsId>AGORA-STATUS-0002</StsId>
+      <OrgnlEndToEndId>AGORA-E2E-20261219-0001</OrgnlEndToEndId>
+      <OrgnlTxId>AGORA-TXN-20261219-0001</OrgnlTxId>
+      <OrgnlUETR>2b0f0f3e-6d5c-4e7a-9b1d-1f2a3b4c5d6e</OrgnlUETR>
+      <TxSts>ACSP</TxSts>
+      <AccptncDtTm>2026-12-19T10:19:00Z</AccptncDtTm>
+      <OrgnlTxRef>
+        <IntrBkSttlmAmt Ccy="EUR">12500.50</IntrBkSttlmAmt>
+        <IntrBkSttlmDt>2026-12-20</IntrBkSttlmDt>
+      </OrgnlTxRef>
+    </TxInfAndSts>
+  </FIToFIPmtStsRpt>
+</Document>

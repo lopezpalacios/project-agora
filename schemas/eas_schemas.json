@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "notes": "No customer names, account numbers, IBANs, street addresses, free-form XML or personal data. transactionId is a SHA-256 digest of the synthetic transaction ID.",
+  "fields": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation",
+  "schemas": [
+    {
+      "name": "payment_instruction_validation",
+      "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string validationPolicy",
+      "description": "Evidence that an instruction passed structural and canonical validation.",
+      "version": "1.0.0",
+      "extra_field": "validationPolicy"
+    },
+    {
+      "name": "beneficiary_eligibility",
+      "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string eligibilityPolicy",
+      "description": "Evidence that a beneficiary was eligible to hold the delivery currency deposit.",
+      "version": "1.0.0",
+      "extra_field": "eligibilityPolicy"
+    },
+    {
+      "name": "originating_compliance_approval",
+      "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string compliancePolicy",
+      "description": "Evidence that the originating compliance policy was evaluated and approved.",
+      "version": "1.0.0",
+      "extra_field": "compliancePolicy"
+    },
+    {
+      "name": "fx_quote_acceptance",
+      "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string quoteReference",
+      "description": "Evidence that a corporate accepted a specific executable FX quote.",
+      "version": "1.0.0",
+      "extra_field": "quoteReference"
+    },
+    {
+      "name": "booking_centre_settlement_confirmation",
+      "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string settlementPolicy",
+      "description": "Evidence that a named booking centre recorded its own finality decision.",
+      "version": "1.0.0",
+      "extra_field": "settlementPolicy"
+    },
+    {
+      "name": "final_payment_evidence",
+      "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string evidenceReference",
+      "description": "End-to-end evidence chain reference for a completed payment.",
+      "version": "1.0.0",
+      "extra_field": "evidenceReference"
+    }
+  ],
+  "extra_fields": {
+    "payment_instruction_validation": "validationPolicy",
+    "beneficiary_eligibility": "eligibilityPolicy",
+    "originating_compliance_approval": "compliancePolicy",
+    "fx_quote_acceptance": "quoteReference",
+    "booking_centre_settlement_confirmation": "settlementPolicy",
+    "final_payment_evidence": "evidenceReference"
+  }
+}

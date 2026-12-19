@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.10">
+  <CstmrPmtStsRpt>
+    <GrpHdr>
+      <MsgId>AGORA-PAIN002-0001</MsgId>
+      <CreDtTm>2026-12-19T10:05:00Z</CreDtTm>
+      <InitgPty>
+        <Nm>SYNTHETIC CORPORATE A</Nm>
+      </InitgPty>
+    </GrpHdr>
+    <OrgnlGrpInfAndSts>
+      <OrgnlMsgId>AGORA-PAIN001-0001</OrgnlMsgId>
+      <OrgnlMsgNmId>pain.001.001.09</OrgnlMsgNmId>
+      <OrgnlCreDtTm>2026-12-19T10:00:00Z</OrgnlCreDtTm>
+      <GrpSts>ACCP</GrpSts>
+    </OrgnlGrpInfAndSts>
+    <OrgnlPmtInfAndSts>
+      <OrgnlPmtInfId>AGORA-PMTINF-0001</OrgnlPmtInfId>
+      <PmtInfSts>ACCP</PmtInfSts>
+      <TxInfAndSts>
+        <StsId>AGORA-STATUS-0001</StsId>
+        <OrgnlInstrId>AGORA-INSTR-0001</OrgnlInstrId>
+        <OrgnlEndToEndId>AGORA-E2E-20261219-0001</OrgnlEndToEndId>
+        <TxSts>ACCP</TxSts>
+        <AccptncDtTm>2026-12-19T10:04:00Z</AccptncDtTm>
+      </TxInfAndSts>
+    </OrgnlPmtInfAndSts>
+  </CstmrPmtStsRpt>
+</Document>

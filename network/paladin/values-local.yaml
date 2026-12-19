@@ -1,0 +1,19 @@
+# Project Agora local Paladin devnet.
+# Image digests are recorded at runtime in docs/BUILD_STATUS.md and evidence/.
+# The local 8 GB Docker VM is verified with 3 Paladin+Besu nodes. A four-node
+# topology (separate corporate node) is documented in docs/NETWORK_TOPOLOGY.md
+# but could not be stabilised on this machine; corporate identities are co-located
+# on node3 in the local three-node lab.
+mode: devnet
+nodeCount: 3
+besuNodeCount: 3
+paladin:
+  image:
+    repository: ghcr.io/lfdt-paladin/paladin
+    tag: v1.0.0
+    pullPolicy: IfNotPresent
+besu:
+  image:
+    repository: hyperledger/besu
+    tag: 25.8.0
+    pullPolicy: IfNotPresent

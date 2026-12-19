@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.028.001.03">
+  <FIToFIPmtStsReq>
+    <GrpHdr>
+      <MsgId>AGORA-PACS028-NOCORR</MsgId>
+      <CreDtTm>2026-12-19T10:30:00Z</CreDtTm>
+    </GrpHdr>
+  </FIToFIPmtStsReq>
+</Document>
