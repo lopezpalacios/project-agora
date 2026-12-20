@@ -459,3 +459,98 @@ class PaladinNotoAdapter:
             "atomic_pvp": self.supports_atomic_pvp,
             "bridge": bridge,
         }
+
+    def describe_network(self) -> dict[str, Any]:
+        """Read-only network snapshot for the platform visualization.
+
+        Uses a short-lived bridge client so an unavailable chain cannot stall a
+        dashboard render for the bridge's full transaction timeout.
+        """
+        quick = ChainBridgeClient(base_url=self.bridge.base_url, token=self.bridge.token, timeout=5.0)
+        errors: list[str] = []
+        health: dict[str, Any] | None = None
+        chain_nodes: list[dict[str, Any]] = []
+        eas_status: dict[str, Any] | None = None
+        pente_groups = 0
+        try:
+            health = quick.get("/health")
+        except BridgeError as exc:
+            errors.append(f"health: {exc}")
+        if health is None:
+            return {
+                "adapter": self.name,
+                "mode": "paladin",
+                "network_id": self.network_id,
+                "atomic_pvp": self.supports_atomic_pvp,
+                "status": "unavailable",
+                "simulated": False,
+                "health": None,
+                "bridge": None,
+                "tokens": {},
+                "chain_nodes": [],
+                "eas": None,
+                "pente_groups": 0,
+                "errors": errors,
+            }
+        for label, request in (
+            ("network", lambda: quick.get("/network/status")),
+            ("eas", lambda: quick.get("/eas/status")),
+        ):
+            try:
+                result = request()
+                if label == "network":
+                    chain_nodes = list(result.get("nodes", []))
+                else:
+                    eas_status = result
+            except BridgeError as exc:
+                errors.append(f"{label}: {exc}")
+        try:
+            pente = quick.get("/pente/groups")
+            pente_groups = len(pente.get("groups", []))
+        except BridgeError as exc:
+            errors.append(f"pente: {exc}")
+
+        tokens: dict[str, Any] = {}
+        for issuer in self.store.list_legal_issuers():
+            try:
+                meta = quick.post("/tokens/metadata", {"issuer_id": issuer.id})
+                tokens[issuer.id] = {
+                    "issuer_id": issuer.id,
+                    "address": meta.get("address"),
+                    "name": meta.get("name"),
+                    "symbol": meta.get("symbol"),
+                    "supply": int(meta.get("supply", "0")),
+                    "notary_identity": meta.get("notary_identity"),
+                    "deployed_tx": meta.get("deployed_tx"),
+                    "deployed_at": meta.get("deployed_at"),
+                    "simulated": False,
+                }
+            except (BridgeError, ValueError) as exc:
+                tokens[issuer.id] = {
+                    "issuer_id": issuer.id,
+                    "address": issuer.noto_deployment_id,
+                    "name": None,
+                    "symbol": None,
+                    "supply": None,
+                    "notary_identity": issuer.notary_identity,
+                    "simulated": False,
+                    "error": str(exc),
+                }
+                errors.append(f"token {issuer.id}: {exc}")
+        nodes_ok = bool(chain_nodes) and all(node.get("status") == "ok" for node in chain_nodes)
+        status = "ok" if health and health.get("status") == "ok" and not errors and nodes_ok else "degraded"
+        return {
+            "adapter": self.name,
+            "mode": "paladin",
+            "network_id": self.network_id,
+            "atomic_pvp": self.supports_atomic_pvp,
+            "status": status,
+            "simulated": False,
+            "health": health,
+            "bridge": health,
+            "tokens": tokens,
+            "chain_nodes": chain_nodes,
+            "eas": eas_status,
+            "pente_groups": pente_groups,
+            "errors": errors,
+        }

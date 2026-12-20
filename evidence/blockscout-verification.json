@@ -1,0 +1,125 @@
+{
+  "api": {
+    "chain": {
+      "chain_id": 1337,
+      "head": 776,
+      "index_lag_blocks": 0
+    },
+    "latest_blocks_http_status": 200,
+    "latest_indexed_block": 776,
+    "stats": {
+      "data": {
+        "average_block_time": 10000.0,
+        "coin_image": null,
+        "coin_price": null,
+        "coin_price_change_percentage": null,
+        "gas_price_updated_at": "2026-12-20T00:17:19.495411Z",
+        "gas_prices": {
+          "average": 0.0,
+          "fast": 0.0,
+          "slow": 0.0
+        },
+        "gas_prices_update_in": 18677,
+        "gas_used_today": "85177345",
+        "market_cap": "0",
+        "network_utilization_percentage": 0.0,
+        "secondary_coin_image": null,
+        "secondary_coin_price": null,
+        "static_gas_price": null,
+        "total_addresses": "77",
+        "total_blocks": "776",
+        "total_transactions": "111",
+        "transactions_today": "111",
+        "tvl": null
+      },
+      "http_status": 200
+    }
+  },
+  "base_url": "http://127.0.0.1:4000",
+  "checked_at": "2026-12-20T00:17:32.400399+00:00",
+  "contract": {
+    "address": "0xf044172996c176ac6a42851c78c74c598d1569f0",
+    "found": true,
+    "http_status": 200,
+    "summary": {
+      "creation_status": "success",
+      "has_logs": true,
+      "has_token_transfers": false,
+      "has_tokens": false,
+      "is_contract": true,
+      "is_verified": false
+    }
+  },
+  "health": {
+    "healthy_snapshot": {
+      "error": null,
+      "healthy": true,
+      "metadata": {
+        "blocks": {
+          "healthy": true,
+          "latest_block": {
+            "cache": {
+              "number": "770",
+              "timestamp": "2026-12-20 00:16:24Z"
+            },
+            "db": {
+              "number": "770",
+              "timestamp": "2026-12-20 00:16:24Z"
+            },
+            "node": {
+              "number": "771"
+            }
+          }
+        }
+      }
+    },
+    "liveness": {
+      "data": "OK",
+      "http_status": 200
+    },
+    "readiness": {
+      "data": "OK",
+      "http_status": 200
+    }
+  },
+  "limitations": [
+    "This lab has no TRACE API; internal transactions and block rewards are not indexed.",
+    "The Besu node is not an archive node. Historical state needed by some contract/token metadata fetchers may be unavailable.",
+    "Noto token privacy and transfer semantics mean public ERC-20 catalogs can be incomplete even when block/transaction indexing works.",
+    "Pente private state and Agora payment/evidence records are not part of this public-EVM explorer."
+  ],
+  "mode": "reduced: no TRACE, no archive, no internal transactions/rewards/pending/archival balances",
+  "source_pins": {
+    "backend_commit": "3326adfa878e0b929e85bea4e052c4ab1084cd46",
+    "backend_tag": "v12.2.0",
+    "frontend_commit": "f906dfa9f701761b4f38e5b54d3391612e2e41a9",
+    "frontend_tag": "v2.14.0"
+  },
+  "token": {
+    "address": "0xe4f45f50e9603e8730e8ddd31b2b8be12ea2c637",
+    "found": false,
+    "http_status": 404,
+    "message": "Not found"
+  },
+  "transaction": {
+    "found": true,
+    "hash": "0xb1c2eef204b245886891778ad135d1f37005dd88ee8725d353ea3d12eff58741",
+    "http_status": 200,
+    "summary": {
+      "block_number": 53,
+      "method": "0xd0f0be9d",
+      "result": "success",
+      "status": "ok",
+      "timestamp": "2026-12-19T17:34:19.000000Z",
+      "to": "0xE4F45F50E9603E8730e8DDD31b2B8bE12Ea2c637",
+      "transaction_types": [
+        "contract_call"
+      ]
+    }
+  },
+  "ui": {
+    "contains_agora_network_name": true,
+    "contains_blockscout": true,
+    "http_status": 200
+  }
+}

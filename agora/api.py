@@ -195,6 +195,9 @@ def create_api(app: AgoraApp) -> FastAPI:
             "environment": app.config.environment,
             "note": "Synthetic proof of concept. Not a bank, not central bank money, no real funds.",
             "docs": "/docs",
+            "dashboard": "/dashboard",
+            "explorer": "/explorer",
+            "platform": "/platform",
         }
 
     @api.get("/actors/me")
@@ -693,6 +696,81 @@ def create_api(app: AgoraApp) -> FastAPI:
         _require_iso_access(actor)
         assert app.iso is not None
         return [message.as_dict() for message in app.iso.get_by_correlation_id(correlation_id)]
+
+    def _require_explorer_access(actor: Actor) -> None:
+        from agora.explorer import require_explorer_access
+
+        require_explorer_access(actor)
+
+    @api.get("/explorer", response_class=HTMLResponse)
+    def explorer_page() -> str:
+        from agora.explorer_ui import render_explorer_page
+
+        return render_explorer_page()
+
+    @api.get("/platform", response_class=HTMLResponse)
+    def platform_page() -> str:
+        from agora.platform_ui import render_platform_page
+
+        return render_platform_page()
+
+    @api.get("/explorer/search")
+    def explorer_search(
+        q: str,
+        actor: Annotated[Actor, Depends(current_actor)],
+        limit: int = 25,
+    ) -> dict[str, Any]:
+        _require_explorer_access(actor)
+        from agora.explorer import search
+
+        return search(app, q, limit=limit)
+
+    @api.get("/explorer/payments/{payment_id}")
+    def explorer_payment(
+        payment_id: str,
+        actor: Annotated[Actor, Depends(current_actor)],
+    ) -> dict[str, Any]:
+        _require_explorer_access(actor)
+        from agora.explorer import payment_detail
+
+        return payment_detail(app, payment_id)
+
+    @api.get("/explorer/evidence/{uid}")
+    def explorer_evidence(
+        uid: str,
+        actor: Annotated[Actor, Depends(current_actor)],
+    ) -> dict[str, Any]:
+        _require_explorer_access(actor)
+        from agora.explorer import evidence_detail
+
+        return evidence_detail(app, uid)
+
+    @api.get("/explorer/token-operations/{operation_id}")
+    def explorer_token_operation(
+        operation_id: str,
+        actor: Annotated[Actor, Depends(current_actor)],
+    ) -> dict[str, Any]:
+        _require_explorer_access(actor)
+        from agora.explorer import token_operation_detail
+
+        return token_operation_detail(app, operation_id)
+
+    @api.get("/explorer/iso/{record_id}")
+    def explorer_iso(
+        record_id: str,
+        actor: Annotated[Actor, Depends(current_actor)],
+    ) -> dict[str, Any]:
+        _require_explorer_access(actor)
+        from agora.explorer import iso_detail
+
+        return iso_detail(app, record_id)
+
+    @api.get("/platform/topology")
+    def platform_topology(actor: Annotated[Actor, Depends(current_actor)]) -> dict[str, Any]:
+        _require_explorer_access(actor)
+        from agora.explorer import topology_snapshot
+
+        return topology_snapshot(app)
 
     @api.get("/dashboard", response_class=HTMLResponse)
     def dashboard() -> str:

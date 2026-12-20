@@ -9,6 +9,7 @@ services:
       AGORA_EVIDENCE_BACKEND: ${AGORA_EVIDENCE_BACKEND:-local}
       AGORA_BRIDGE_URL: ${AGORA_BRIDGE_URL:-http://agora-chain-bridge:31900}
       AGORA_BRIDGE_TOKEN: ${AGORA_BRIDGE_TOKEN:-}
+      AGORA_BLOCKSCOUT_URL: ${AGORA_BLOCKSCOUT_URL:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -33,6 +34,7 @@ services:
       AGORA_BRIDGE_PORT: 31900
       AGORA_BRIDGE_TOKEN: ${AGORA_BRIDGE_TOKEN:-}
       AGORA_PALADIN_HOST: ${AGORA_PALADIN_HOST:-host.docker.internal}
+      AGORA_BRIDGE_STATUS_NODES: ${AGORA_BRIDGE_STATUS_NODES:-node1,node2,node3}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

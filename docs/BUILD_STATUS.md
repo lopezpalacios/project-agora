@@ -1,8 +1,8 @@
 # Build status and evidence
 
-**Snapshot date:** 2026-12-19 (Europe/Lisbon).
+**Snapshot date:** 2026-12-20 (Europe/Lisbon).
 **Branch:** `feat/m0-m2-local-network-and-booking-centres`. **Pull request:** [#22](https://github.com/lopezpalacios/project-agora/pull/22). **CI:** the required checks on that pull request are the hosted verification result.
-**Tests at snapshot:** 111 passed, 0 failed, 0 skipped (local Python suite). Real-chain verification: recorded and `MATCHED`.
+**Tests at snapshot:** 121 passed, 0 failed, 0 skipped (local Python suite). Real-chain verification: recorded and `MATCHED`.
 
 This document separates what is implemented and verified from what is simulated, proposed or unverified. A passing local test is not evidence of production readiness.
 
@@ -21,6 +21,9 @@ This document separates what is implemented and verified from what is simulated,
 - Cross-network message harness (signature, source proof, nonce, deadlines, idempotent inbox, retry) explicitly not settlement.
 - Local lab lifecycle scripts for OrbStack and kind; pinned container builds; Compose.
 - Nix flake/environment and checks; Python 3.11+; Node 24; Terraform/Ansible/Headscale blueprint.
+- A read-only audit explorer (`/explorer`) and a live logical platform map (`/platform`), with bearer-token access, record search, evidence verification, node checks, token-address metadata and an accessible holder graph.
+- Bridge `/network/status` JSON-RPC node checks and a read-only explorer/topology verification script for the real chain.
+- An optional local Blockscout Compose stack using pinned current source tags, reduced mode for the non-archive/no-TRACE lab, and validated nginx proxy configuration. The source build and block/transaction index were executed locally on 2026-12-20; see [BLOCKSCOUT.md](BLOCKSCOUT.md).
 - CI workflows, release workflow, protected manual staging workflow, issue/PR templates, CODEOWNERS, Dependabot and docs.
 
 ## Milestone status
@@ -44,6 +47,8 @@ Evidence files:
 
 - [evidence/real-chain-verification.json](../evidence/real-chain-verification.json) — application end-to-end run against real Noto/EAS.
 - [evidence/real-adapters-smoke.json](../evidence/real-adapters-smoke.json) — EAS lifecycle and Pente privacy tests.
+- [evidence/explorer-topology-verification.json](../evidence/explorer-topology-verification.json) — read-only real-chain explorer search/detail, live EAS verification and topology snapshot.
+- [evidence/blockscout-verification.json](../evidence/blockscout-verification.json) — optional Blockscout health, UI, index, transaction/contract and token-catalog checks.
 - [evidence/README.md](../evidence/README.md) — how to read the evidence.
 
 Chain versions and observed topology:
@@ -63,21 +68,27 @@ Chain versions and observed topology:
 | FX USD→CHF | `REAL-FX-USD-CHF-1`, payment `PAY-56CD559F815F4633ACDC`, SETTLED; source 1,000,000 minor, delivery 860,370 minor |
 | Reconciliation | `MATCHED`, 0 findings, run `RUN-8D86F37049724ED9B2D7` |
 
+The explorer/topology verification against the same recorded chain is in `evidence/explorer-topology-verification.json`; it records the node block checks, token addresses/supplies, a valid real EAS attestation and the assembled holder graph counts. The public page shells were additionally exercised in headless Chromium against a real-adapter API instance; see [EXPLORER.md](EXPLORER.md) for what that does and does not establish.
+
 The real chain is a **three-node** lab, not four nodes. Corporate, FX-LP, fund and orchestrator identities are co-located on node3. The fourth corporate environment requirement remains unverified.
 
 The chain was later affected by the upstream operator's one-second JVM liveness probes under local 8 GB pressure. The operator was paused and tolerant probes were applied after bootstrap. This does not change the recorded transactions or EAS receipts, but means the local lab requires the documented operational workaround. See [NETWORK_TOPOLOGY.md](NETWORK_TOPOLOGY.md).
 
 ## Test evidence
 
-- `./scripts/test/all.sh` → 111 passed, 0 failed, 0 skipped. The machine-readable summary is [evidence/test-results.json](../evidence/test-results.json); the raw JUnit XML under `evidence/runtime/` is ignored by Git.
+- `./scripts/test/all.sh` → 121 passed, 0 failed, 0 skipped. The machine-readable summary is [evidence/test-results.json](../evidence/test-results.json); the raw JUnit XML under `evidence/runtime/` is ignored by Git.
 - Ruff lint and format checks were run locally on the Agora code and verification scripts.
 - ShellCheck passes on `scripts/*.sh` and `scripts/*/*.sh`; actionlint validates the GitHub workflows (including inline shell).
 - pip-audit found advisories in `cryptography 46.0.7`; it was upgraded to `51.0.1` and runtime/dev requirements now audit clean. The first hosted CI run exposed this.
 - ISO provenance check: 8/8 official XSDs matched their pinned SHA-256 values.
+- Embedded explorer/platform JavaScript passes `node --check` through `scripts/verify/check-ui-javascript.py` (also a CI node-job step).
 - Terraform: format/init/validate passes; the default plan creates no resources; provider lock includes Linux and macOS hashes.
 - Ansible syntax check passes; Headscale YAML parses.
+- Explorer/topology verification: `scripts/verify/explorer-topology-smoke.py` read-only run recorded in `evidence/explorer-topology-verification.json`.
+- Headless browser spot-check: the explorer and platform pages were driven locally in headless Chromium against the real-adapter API (search, payment drill-down, live EAS verification, graph selection, and Blockscout transaction/address links when configured). This is a manual check, not a CI job; see [EXPLORER.md](EXPLORER.md) and [BLOCKSCOUT.md](BLOCKSCOUT.md).
+- Optional Blockscout: Compose config and nginx syntax pass; the pinned source build ran and the local stack returned a healthy UI/API with block 776 equal to the chain head 776. The Noto token catalog lookup returned 404; see [BLOCKSCOUT.md](BLOCKSCOUT.md) and `evidence/blockscout-verification.json`.
 
-The requested test-scenario mapping, including the partial coverage items, is in [TESTING.md](TESTING.md). Real-chain checks are not part of pytest and are not counted in the 111.
+The requested test-scenario mapping, including the partial coverage items, is in [TESTING.md](TESTING.md). Real-chain checks are not part of pytest and are not counted in the 121.
 
 ### Nix
 
@@ -85,7 +96,7 @@ The repository has a pinned `flake.nix`/`flake.lock` dev shell with pinned Pytho
 
 ### CI
 
-The workflows in `.github/workflows` are the hosted verification gate: lint/shellcheck/docs/ISO provenance, Python tests, bridge build and audit, Nix checks/tests, secret and dependency scans, Terraform/Ansible validation, and container builds. The container job depends on the lint/test jobs. Real-chain verification remains manual/recorded. The release workflow is tag-only; the staging workflow is manual and protected. Final check results are visible on pull request #22.
+The workflows in `.github/workflows` are the hosted verification gate: lint/shellcheck/docs/ISO provenance, Python tests, bridge build and audit, Nix checks/tests, secret and dependency scans, Terraform/Ansible validation, and container builds. The node job also syntax-checks the embedded explorer/platform JavaScript. The container job validates the optional Blockscout Compose file and nginx syntax, but deliberately does not build Blockscout images or index the chain. Real-chain verification remains manual/recorded. The release workflow is tag-only; the staging workflow is manual and protected. Final check results are visible on pull request #22.
 
 ## Known limitations and remaining work
 

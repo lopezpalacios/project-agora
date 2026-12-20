@@ -13,7 +13,9 @@ Project Agorá is an independent engineering exercise using public technology. I
 | Real atomic Noto PvP (EUR→USD and USD→CHF) | **VERIFIED** | Two FX settlements, `evidence/real-chain-verification.json` |
 | Real Pente privacy group and outsider denial | **VERIFIED** | `evidence/real-adapters-smoke.json` |
 | Real EAS schema registration, attestation, verification, revocation and expiry | **VERIFIED** | `evidence/real-chain-verification.json`, `evidence/real-adapters-smoke.json` |
-| Python test suite | **111 passed, 0 skipped** | `evidence/test-results.json` |
+| Python test suite | **121 passed, 0 skipped** | `evidence/test-results.json` |
+| Explorer and live platform map | **VERIFIED** against the real local chain; browser interaction exercised in headless Chromium | `evidence/explorer-topology-verification.json` |
+| Optional local Blockscout explorer | **BUILT + RUNNING**; block/tx index and UI verified; Noto token-catalog metadata incomplete | `evidence/blockscout-verification.json` |
 | Local chain bridge | **VERIFIED** against Paladin v1.0.0 | Real-chain evidence |
 | ISO 20022 gateway with eight official pinned XSDs | **VERIFIED** parsing/validation tests; business rules synthetic | XSD provenance table and test suite |
 | Same-currency and FX payment orchestration | **VERIFIED** with simulated adapters and real chain | Test suite and real-chain evidence |
@@ -34,6 +36,7 @@ Project Agorá is an independent engineering exercise using public technology. I
 - **MMF units are not Noto tokens.** Cash is represented in Noto deposit tokens; fund units are a separate internal fund liability. On-chain unit tokenisation and ETF issuance are proposed work.
 - **No production controls.** The bearer-token IAM, synthetic compliance engine, local SQLite state and local chain bridge are suitable for a proof of concept, not production banking.
 - **Cloud and approvals.** The staging blueprint creates no DigitalOcean resources by default, is not executed by CI on pull requests, and requires a protected GitHub environment plus explicit approval for any paid-resource operation.
+- **Audit views are not production controls.** `/explorer`, `/platform` and the optional Blockscout instance are read-only local audit aids. Audit roles can see cross-participant records; Blockscout indexes only public EVM state and is not the system of record.
 
 ## Quick start: simulated local environment
 
@@ -58,6 +61,18 @@ curl -H "Authorization: Bearer <token>" http://127.0.0.1:8000/accounts
 ```
 
 The API exposes OpenAPI documentation at `http://127.0.0.1:8000/docs` while the server is running. Dashboard: `http://127.0.0.1:8000/dashboard`; its data endpoint requires an audit or reconciliation role.
+
+### Explorer and platform map
+
+Create an audit or reconciliation token, then open the read-only views while the server is running:
+
+```bash
+.venv/bin/python -m agora.cli token issue ACT-AUDITOR
+.venv/bin/python -m agora.cli serve
+# Browser: http://127.0.0.1:8000/explorer and http://127.0.0.1:8000/platform
+```
+
+Paste the token into the page's **Audit access** panel. The views also accept a token already stored in the browser tab by the dashboard. They are public HTML shells and fetch all data with the bearer token; no records are embedded in the HTML. The platform map polls its read-only topology endpoint every 20 seconds while the tab is visible. See [docs/EXPLORER.md](docs/EXPLORER.md) for search coverage, roles, API endpoints and boundaries.
 
 ### Nix
 
@@ -91,7 +106,15 @@ AGORA_TOKEN_ADAPTER=paladin \
 AGORA_EVIDENCE_BACKEND=eas \
 AGORA_BRIDGE_URL=http://127.0.0.1:31900 \
 .venv/bin/python scripts/verify/real-chain-smoke.py
+
+# Read-only explorer/topology verification against the same real chain.
+AGORA_TOKEN_ADAPTER=paladin \
+AGORA_EVIDENCE_BACKEND=eas \
+AGORA_BRIDGE_URL=http://127.0.0.1:31900 \
+.venv/bin/python scripts/verify/explorer-topology-smoke.py
 ```
+
+Serve the API with the same adapter environment variables and an audit token to use `/explorer` and `/platform` against this real-chain data. Set `AGORA_BLOCKSCOUT_URL=http://127.0.0.1:4000` if the optional Blockscout stack is running; see [docs/BLOCKSCOUT.md](docs/BLOCKSCOUT.md).
 
 The verification script expects a fresh chain: Noto supply must be zero before it issues the test deposits. On an already-used local chain, reset the local lab with `./scripts/deploy/local-orbstack-down.sh` and start it again, or keep the existing recorded evidence. Do not point these scripts at production or customer systems.
 
@@ -101,13 +124,19 @@ Evidence from the recorded run is in:
 
 - [evidence/real-chain-verification.json](evidence/real-chain-verification.json) — Noto/EAS end-to-end flow.
 - [evidence/real-adapters-smoke.json](evidence/real-adapters-smoke.json) — EAS lifecycle and Pente privacy group.
+- [evidence/explorer-topology-verification.json](evidence/explorer-topology-verification.json) — explorer search/detail, real EAS verification and live topology.
 - [evidence/README.md](evidence/README.md) — provenance and interpretation.
+
+## Optional Blockscout explorer
+
+Blockscout is an optional third-party block explorer for the local Besu devnet. It is separate from the Agora explorer: it indexes public EVM state and does not replace the payment, evidence or reconciliation views. Current Blockscout releases are not published as public images, so the repository builds pinned source tags locally and runs in reduced mode because this lab has no TRACE API and is not an archive node. Only loopback port 4000 is published. It is running locally as of 2026-12-20: UI and API health were verified, the block/transaction index matched the chain head, and known transactions were found. Noto's private token semantics are not represented in Blockscout's public token catalog. See [docs/BLOCKSCOUT.md](docs/BLOCKSCOUT.md) for commands, limits and the recorded local result.
 
 ## Repository map
 
 | Path | Purpose |
 | --- | --- |
 | [agora/](agora) | Python modular monolith: domain model, ledger, payments, FX, compliance, evidence, reconciliation, ISO 20022, funds, treasury, API and CLI |
+| [agora/explorer.py](agora/explorer.py), [agora/explorer_ui.py](agora/explorer_ui.py), [agora/platform_ui.py](agora/platform_ui.py) | Read-only explorer search/detail services, topology assembly and browser pages |
 | [agora/adapters/](agora/adapters) | Simulated, Paladin/Noto and on-chain EAS adapters, plus the HTTP chain-bridge client |
 | [integrations/chain-bridge/](integrations/chain-bridge) | Node/TypeScript bridge to real Paladin Noto, Pente, EAS, Atom and Besu |
 | [config/local.json](config/local.json) | Synthetic participants, legal issuers, accounts, actors, oracle policy and FX configuration |
@@ -117,19 +146,21 @@ Evidence from the recorded run is in:
 | [scripts/deploy/](scripts/deploy) | OrbStack and kind lab lifecycle scripts |
 | [scripts/verify/](scripts/verify) | Environment, ISO provenance, real-chain and real-adapter verification |
 | [scripts/test/](scripts/test) | Test runner that emits machine-readable evidence |
-| [infrastructure/](infrastructure) | Terraform, Ansible and Headscale staging blueprint |
-| [docs/](docs) | Architecture, financial model, topology, finality, security, build status, decisions, risks and CI documentation |
+| [infrastructure/](infrastructure) | Terraform, Ansible and Headscale staging blueprint; optional pinned Blockscout Compose stack under [infrastructure/blockscout](infrastructure/blockscout) |
+| [scripts/deploy/local-blockscout.sh](scripts/deploy/local-blockscout.sh) | Optional local Blockscout build/run/down helper; no cloud resources |
+| [docs/](docs) | Architecture, financial model, topology, finality, security, build status, decisions, risks, explorer and CI documentation |
 | [.github/workflows/](.github/workflows) | CI, release and protected staging workflows |
 
 ## Tests
 
 ```bash
 ./scripts/test/all.sh        # full Python suite, writes evidence/test-results.json
-.venv/bin/ruff check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
-.venv/bin/ruff format --check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
+.venv/bin/ruff check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py scripts/verify/explorer-topology-smoke.py
+.venv/bin/ruff format --check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py scripts/verify/explorer-topology-smoke.py
+.venv/bin/python scripts/verify/check-ui-javascript.py
 ```
 
-The suite covers money precision, deposit issuance/redemption, same-currency and cross-centre payments, FX quotes and PvP failure, compliance rejection, EAS verification/revocation/expiry, bank/Noto reconciliation, ISO 20022 official XSD ingestion, API, fund subscriptions/redemptions, treasury, cross-network message security, correlation and retries. A mapping from the 25 requested test scenarios to the tests is in [docs/TESTING.md](docs/TESTING.md). Real-chain checks are separate high-friction integration runs and are not part of the unit-test suite; they are recorded in the evidence files.
+The suite covers money precision, deposit issuance/redemption, same-currency and cross-centre payments, FX quotes and PvP failure, compliance rejection, EAS verification/revocation/expiry, bank/Noto reconciliation, ISO 20022 official XSD ingestion, API, fund subscriptions/redemptions, treasury, cross-network message security, correlation and retries, plus explorer search/detail and topology aggregation. A mapping from the 25 requested test scenarios to the tests is in [docs/TESTING.md](docs/TESTING.md). Real-chain checks are separate high-friction integration runs and are not part of the unit-test suite; they are recorded in the evidence files.
 
 ## Technical documentation
 
@@ -146,6 +177,8 @@ The suite covers money precision, deposit issuance/redemption, same-currency and
 - [API guide](docs/API.md)
 - [Operations](docs/OPERATIONS.md)
 - [Infrastructure blueprint](docs/INFRASTRUCTURE.md)
+- [Explorer and live platform map](docs/EXPLORER.md)
+- [Optional local Blockscout](docs/BLOCKSCOUT.md)
 
 ## Open items
 

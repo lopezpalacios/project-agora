@@ -1,0 +1,108 @@
+name: agora-blockscout
+
+# Optional local chain explorer for the Project Agora Besu devnet.
+# Current Blockscout releases do not publish images, so the script
+# scripts/deploy/local-blockscout.sh builds the pinned source tags.
+# Only the nginx proxy is published, on loopback port 4000.
+
+services:
+  db:
+    image: postgres:17.12@sha256:1b1eb5b6a5814539681da4115da7c68dba070af277f94e0a771b05d3b2ff4b3a
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blockscout
+      POSTGRES_USER: blockscout
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the generated secrets file}"
+    volumes:
+      - blockscout-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blockscout -d blockscout"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  redis:
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    image: agora-blockscout/backend:12.2.0
+    build:
+      context: "${BLOCKSCOUT_BACKEND_SRC:?run scripts/deploy/local-blockscout.sh up to prepare pinned sources}"
+      dockerfile: docker/Dockerfile
+      args:
+        RELEASE_VERSION: "12.2.0"
+        BLOCKSCOUT_VERSION: "v12.2.0"
+    restart: unless-stopped
+    stop_grace_period: 5m
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - ./backend.env
+    environment:
+      DATABASE_URL: "postgresql://blockscout:${POSTGRES_PASSWORD:?}@db:5432/blockscout"
+      SECRET_KEY_BASE: "${SECRET_KEY_BASE:?set SECRET_KEY_BASE in the generated secrets file}"
+    command: ["sh", "-c", "bin/blockscout eval \"Elixir.Explorer.ReleaseTasks.create_and_migrate()\" && exec bin/blockscout start"]
+    volumes:
+      - backend-dets:/app/dets
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:4000/api/health/liveness >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+
+  frontend:
+    image: agora-blockscout/frontend:2.14.0
+    build:
+      context: "${BLOCKSCOUT_FRONTEND_SRC:?run scripts/deploy/local-blockscout.sh up to prepare pinned sources}"
+      dockerfile: Dockerfile
+      args:
+        GIT_TAG: "v2.14.0"
+        GIT_COMMIT_SHA: "f906dfa9f701761b4f38e5b54d3391612e2e41a9"
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    env_file:
+      - ./frontend.env
+    environment:
+      # Next.js standalone uses HOSTNAME for its bind address. Docker sets it
+      # to the container hostname; bind to all interfaces so the proxy and
+      # healthcheck can reach port 3000.
+      HOSTNAME: "0.0.0.0"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  proxy:
+    image: nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:4000:80"
+
+volumes:
+  blockscout-db:
+  backend-dets:

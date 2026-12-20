@@ -106,3 +106,11 @@
 - **Why:** those packages' test closures pull unrelated heavy dependencies (pydantic-extra-types, python-ulid, SciPy via optional test dependencies) and at the pinned nixpkgs revision `python-ulid` has a failing upstream test. The remaining Python dependency closure uses standard pinned nixpkgs packages and binary caches. Library sources are unchanged.
 - **Consequences:** Nix does not run the FastAPI/Pydantic upstream test suites; Agora's own tests and shell checks do run in `nix flake check` and the dev shell. The policy is visible in `flake.nix` and documented.
 - **Revisit:** on each nixpkgs update; replace this with a pinned pip/wheel environment or enable those tests when the dependency closures are tractable.
+
+## ADR-016 — Explorer and topology are read-only facades over the control plane
+
+The explorer and platform map share the control-plane SQLite store and adapter surfaces rather than introducing a second search index or database. JSON reads require `audit.read` or `reconciliation.run`; HTML shells embed no data. The platform map's node rows are bridge JSON-RPC reachability checks, not a monitoring stack. This keeps the audit views consistent with the powers they describe and avoids a second source of truth. It also means they inherit the local role model's broad cross-participant visibility.
+
+## ADR-017 — Optional Blockscout is source-built and reduced-mode only
+
+Blockscout is optional public-EVM inspection, not the payment system of record. Because current official Blockscout images are not public while the public images are pre-security-fix releases, the repository pins backend/frontend source tags and builds them locally. The local Besu node has no TRACE API and is not archive, so internal transactions, rewards, pending transactions and archival balances are disabled. The stack publishes only nginx on loopback port 4000. CI validates Compose and proxy syntax, not image builds or index completeness.

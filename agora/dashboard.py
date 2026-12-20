@@ -9,6 +9,7 @@ from typing import Any
 
 from agora.app import AgoraApp
 from agora.ids import isoformat_utc, utcnow
+from agora.webui import NAV_CSS, render_nav
 
 
 def dashboard_snapshot(app: AgoraApp) -> dict[str, Any]:
@@ -184,7 +185,7 @@ pre {{ background:#0f1b16; color:#def2e6; padding:16px; border-radius:6px; overf
 
 def render_dashboard_shell() -> str:
     """An unauthenticated HTML shell that never embeds data. Data requires a bearer token."""
-    return """<!doctype html>
+    shell = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -286,3 +287,6 @@ document.getElementById("token").value = sessionStorage.getItem("agora_token") |
 </body>
 </html>
 """
+    return shell.replace("<style>", "<style>\n" + NAV_CSS, 1).replace(
+        "</header>", render_nav("dashboard") + "\n</header>", 1
+    )

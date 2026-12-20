@@ -24,7 +24,7 @@ import {
   privateApprovalCount,
   readPrivateApproval,
 } from "./pente";
-import { errorMessage } from "./paladin";
+import { errorMessage, networkStatus } from "./paladin";
 
 let serial: Promise<unknown> = Promise.resolve();
 function serialized<T>(fn: () => Promise<T>): Promise<T> {
@@ -80,6 +80,7 @@ async function route(req: http.IncomingMessage, url: URL): Promise<any> {
         adapter: { paladin: "v1.0.0", noto: true, pente: true, eas: true },
       };
     }
+    if (url.pathname === "/network/status") return networkStatus();
     if (url.pathname === "/eas/status") return easStatus();
     if (url.pathname === "/pente/groups") return { groups: listGroups() };
     const pvpMatch = /^\/pvp\/([^/]+)$/.exec(url.pathname);

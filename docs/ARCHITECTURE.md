@@ -11,7 +11,7 @@ Project Agorá is implemented as a **modular monolith** with explicit service bo
 ```mermaid
 flowchart LR
     ISO["ISO 20022 pain/pacs/camt"] --> API["FastAPI control plane"]
-    UI["Dashboard shell"] --> API
+    UI["Dashboard, explorer and platform shells"] --> API
     CLI["Agora CLI / demo"] --> SVC
     API --> SVC["Payment, deposit, FX, fund, treasury, reconciliation services"]
 
@@ -59,6 +59,8 @@ The Python package is deliberately small and readable:
 | [agora/cross_network.py](../agora/cross_network.py) | Signed cross-network message-envelope harness |
 | [agora/api.py](../agora/api.py) | HTTP API |
 | [agora/dashboard.py](../agora/dashboard.py) | Read-only dashboard shell and authenticated snapshot |
+| [agora/explorer.py](../agora/explorer.py) | Read-only cross-record search, payment/evidence/token/ISO detail and live topology assembly |
+| [agora/explorer_ui.py](../agora/explorer_ui.py), [agora/platform_ui.py](../agora/platform_ui.py) | Vanilla HTML/CSS/JS explorer and topology-map shells; shared helpers in [agora/ui_shared.py](../agora/ui_shared.py) and [agora/webui.py](../agora/webui.py) |
 | [agora/cli.py](../agora/cli.py) | Operator CLI and synthetic demo |
 
 ## Payment saga
@@ -132,6 +134,19 @@ The Node/TypeScript bridge in [integrations/chain-bridge](../integrations/chain-
 The bridge returns transaction IDs and hashes to the Python control plane. Its state file records issuer token addresses, EAS addresses, schema UIDs, PvP handles and Pente groups. Restarting the bridge reloads that state, but Pente group handles are held in an in-memory map; this is a known limitation (see [RISKS.md](RISKS.md)).
 
 The EAS contract ABIs and bytecode are vendored under `integrations/chain-bridge/artifacts` from pinned EAS package 1.9.0. This keeps the runtime bridge image limited to the Paladin SDK, ethers and axios, and removes the EAS build toolchain from the production dependency audit. Solidity compiler tooling for regenerating artifacts is deliberately installed only on request.
+
+## Read-only explorer and topology
+
+The explorer and platform map do not own a second index or database. They are read-only facades over the same services, store and adapters:
+
+- The HTML shells at `/explorer` and `/platform` contain no data. Every JSON request carries the operator's local bearer token.
+- Explorer endpoints require `audit.read` or `reconciliation.run`. Search fans out across the control-plane tables and returns bounded, grouped results; detail views reuse payment events, evidence records, token operations, booking confirmations, journals and reconciliation runs.
+- Evidence detail performs live backend verification through the configured evidence adapter. Real EAS verification goes through the chain bridge, so its revocation/expiry handling applies.
+- The topology snapshot pulls control-plane state plus bridge-reported token/EAS metadata, chain-bridge health and a node check. The node check calls Besu JSON-RPC `eth_chainId` and `eth_blockNumber` for an allow-list (default `node1,node2,node3`); it is a reachability probe, not consensus or host telemetry.
+- The platform UI renders a logical participant/issuer account-relationship graph, with a selectable detail panel and an always-visible accessible account table. It polls every 20 seconds; it is not a subscription or streaming service.
+- Pente private state is not surfaced by the public topology view. Transaction/address links to an optional Blockscout instance are enabled only by `AGORA_BLOCKSCOUT_URL`; Blockscout is a public-EVM inspection aid and not the payment system of record.
+
+The read views do not mutate chain or control-plane state. The only write in the verification script is an API token issued into a temporary copy of the local database. See [EXPLORER.md](EXPLORER.md) and [BLOCKSCOUT.md](BLOCKSCOUT.md).
 
 ## Storage model
 

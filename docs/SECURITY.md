@@ -25,6 +25,8 @@ Out of scope or not adequately controlled: hostile insiders with database/host a
 - Roles and permissions are checked on every mutating service path. Examples: a corporate agent cannot initiate for another corporate; only an issuer's officer can finalise that issuer; evidence revocation requires `evidence.revoke`; reconciliation requires reconciliation/audit permission; ISO ingestion requires ISO access.
 - Service-layer checks are enforced independently of the HTTP layer. Direct Python calls are subject to the same authorisation rules.
 - The local API server refuses non-loopback binding unless `--allow-non-loopback` is explicitly supplied. The container uses that explicit flag inside a private container network and publishes the port to `127.0.0.1` in Compose.
+- Explorer and topology JSON endpoints require `audit.read` or `reconciliation.run`. The public `/explorer` and `/platform` shells contain no data; they fetch it with the operator's bearer token and render data with `textContent`, not HTML interpolation. The token stays in tab `sessionStorage` for local convenience. Audit roles deliberately see cross-participant records; this is not a per-customer data view.
+- Optional Blockscout is built from pinned current source tags, binds only to `127.0.0.1:4000`, and runs in reduced mode on the local devnet. It is not exposed publicly and does not index Pente private state or the Agora control-plane database.
 
 ### Payment integrity
 
@@ -78,6 +80,8 @@ Out of scope or not adequately controlled: hostile insiders with database/host a
 4. **No multi-party approval workflow for compliance.** The synthetic compliance decision is deterministic plus a manual override path. The Pente privacy group demonstrates private approval read/write, but it is not wired into the production compliance decision or maker-checker workflow.
 5. **No backup, disaster recovery, monitoring or incident response.** SQLite and local Kubernetes storage are not production-grade. Reconciliation is a detective control, not a substitute for backups and recovery.
 6. **No field-level encryption, data minimisation or retention policy.** EAS public data should be assumed public. Real customer data must not be placed in it.
+7. **Audit views have broad cross-participant read scope.** The local explorer, dashboard data and topology are available to any actor with `audit.read` or `reconciliation.run`; there is no field-level redaction, data-classification policy or read-access approval workflow. A production bank would need those controls.
+8. **Blockscout is optional third-party software.** Its local deployment is loopback-only and built from pinned sources, but CI does not rebuild or runtime-test its images, and its public-EVM index is not a control-plane audit record.
 7. **No rate limiting or anti-automation protection.** A production API requires rate limits, audit pipelines, alerting and abuse controls.
 8. **Local probe workaround.** The local lab pauses the operator and patches liveness probes. That is not a production lifecycle practice.
 9. **Local 3-node topology.** Corporate identities share node3, so the lab does not prove separation of corporate administration or databases.

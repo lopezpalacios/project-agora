@@ -84,6 +84,8 @@ class TokenNetwork(Protocol):
 
     def health(self) -> dict[str, Any]: ...
 
+    def describe_network(self) -> dict[str, Any]: ...
+
 
 class SimulatedNotoAdapter:
     name = "simulated-noto"
@@ -451,3 +453,30 @@ class SimulatedNotoAdapter:
 
     def health(self) -> dict[str, Any]:
         return {"adapter": self.name, "status": "ok", "note": "SIMULATED - not Paladin Noto"}
+
+    def describe_network(self) -> dict[str, Any]:
+        tokens = {}
+        for issuer in self.store.list_legal_issuers():
+            tokens[issuer.id] = {
+                "issuer_id": issuer.id,
+                "address": None,
+                "name": f"Simulated {issuer.currency.value} deposit",
+                "symbol": f"SIM-{issuer.currency.value}",
+                "supply": self.supply(issuer.id),
+                "notary_identity": issuer.notary_identity,
+                "simulated": True,
+            }
+        return {
+            "adapter": self.name,
+            "mode": "simulated",
+            "network_id": self.network_id,
+            "atomic_pvp": self.supports_atomic_pvp,
+            "status": "ok",
+            "simulated": True,
+            "health": self.health(),
+            "tokens": tokens,
+            "chain_nodes": [],
+            "eas": None,
+            "pente_groups": 0,
+            "errors": [],
+        }

@@ -65,13 +65,19 @@ flowchart TB
 
 - **Chain:** Besu 25.8.0, three nodes, devnet consensus used by the Paladin Helm chart.
 - **Paladin:** v1.0.0, chart/operator 1.0.0, PostgreSQL 17.6 per node.
-- **Ports on the local host:** Besu 31545/31645/31745; Paladin 31548/31648/31748; bridge 31900.
+- **Ports on the local host:** Besu 31545/31645/31745; Paladin 31548/31648/31748; bridge 31900; optional Blockscout nginx 4000 (loopback only).
 - **System contracts:** 30 smart-contract deployments reached `Success`; three node registrations were published.
 - **Noto:** one token per legal issuer; real addresses are recorded in [evidence/real-chain-verification.json](../evidence/real-chain-verification.json).
 - **Atom:** the official `AtomFactory`/`Atom` artifacts copied from Paladin v1.0.0 are used for PvP.
 - **Pente:** the approval registry is deployed inside a privacy group with members on node1 and node2; a node3 outsider read is denied with `PD012502`.
 - **EAS:** EAS 1.4.0 and SchemaRegistry deployed from vendored pinned artifacts; six Agora schemas registered; real attest/verify/revoke/expiry checks recorded.
 - **Operator:** paused after bootstrap because of the probe issue described below. The chain remains operational; lifecycle management by the operator is disabled in this local lab.
+
+### Live topology view
+
+The `/platform` browser view turns this configuration into a live logical map. In real mode the bridge exposes `GET /network/status`, which checks an allow-list of nodes with Besu JSON-RPC `eth_chainId` and `eth_blockNumber`. The default allow-list is `node1,node2,node3`. These checks prove that the HTTP RPC path is answering; they are not consensus-health, disk, memory, mempool or Prometheus telemetry. The map also reports token addresses/supplies from bridge state, EAS contract addresses/schemas, the Pente group count, participants, accounts and reconciliation state.
+
+The explorer and platform map are read-only views over the control plane and bridge. They do not add a separate index, change the topology or claim the unverified node4 path. See [EXPLORER.md](EXPLORER.md).
 
 ### Local identity co-location limitation
 
@@ -102,6 +108,10 @@ EAS schema registration and attestations occur on the shared Besu ledger from th
 - schema/ref metadata where applicable.
 
 EAS `isAttestationValid` by itself only checks existence, so the bridge and Python store enforce revocation and expiry checks as well. Public EAS data contains hashed transaction references rather than raw synthetic identifiers. This does not make public EAS suitable for confidential production data without a privacy design.
+
+### Optional public block explorer
+
+The same local Besu chain can optionally be indexed by Blockscout. Because the Besu node has no TRACE API and is not an archive node, the committed stack runs Blockscout in reduced mode (no internal transactions, block rewards, pending transactions or archival balances). It indexes public EVM state only; Pente private state and Agora's control-plane records are outside its view. It is a diagnostic block explorer, not the system of record. See [BLOCKSCOUT.md](BLOCKSCOUT.md).
 
 ## Cross-network harness
 

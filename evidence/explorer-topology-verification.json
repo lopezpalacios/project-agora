@@ -1,0 +1,109 @@
+{
+  "adapter": "paladin-noto",
+  "checked_at": "2026-12-20T00:18:24.966004+00:00",
+  "evidence": {
+    "schema": "payment_instruction_validation",
+    "uid": "0x1fa1fac953e8363296cde9f33e0f8ae69794fd25d9a2069123144c72a775a452",
+    "valid": true
+  },
+  "evidence_mode": "EAS_ONCHAIN",
+  "issuers": [
+    {
+      "contract": "0x55b602c54f7656df7f20c64cd8da2353ad616d47",
+      "currency": "CHF",
+      "id": "LE-CHF-BC",
+      "supply": {
+        "currency": "CHF",
+        "formatted": "CHF 300,000.00",
+        "minor": 30000000
+      },
+      "symbol": "AG-CHF"
+    },
+    {
+      "contract": "0xe4f45f50e9603e8730e8ddd31b2b8be12ea2c637",
+      "currency": "EUR",
+      "id": "LE-EUR-BC",
+      "supply": {
+        "currency": "EUR",
+        "formatted": "EUR 100,000.00",
+        "minor": 10000000
+      },
+      "symbol": "AG-EUR"
+    },
+    {
+      "contract": "0x4c1279ccde5fe182735b78c2f6e0d5dd0bc6a7e9",
+      "currency": "USD",
+      "id": "LE-USD-BC",
+      "supply": {
+        "currency": "USD",
+        "formatted": "USD 300,000.00",
+        "minor": 30000000
+      },
+      "symbol": "AG-USD"
+    }
+  ],
+  "network": {
+    "atomic_pvp": true,
+    "bridge_status": "ok",
+    "nodes": [
+      {
+        "block_number": 782,
+        "chain_id": 1337,
+        "name": "node1",
+        "status": "ok"
+      },
+      {
+        "block_number": 782,
+        "chain_id": 1337,
+        "name": "node2",
+        "status": "ok"
+      },
+      {
+        "block_number": 782,
+        "chain_id": 1337,
+        "name": "node3",
+        "status": "ok"
+      }
+    ],
+    "pente_groups": 1,
+    "status": "ok"
+  },
+  "note": "Read-only explorer and topology verification against the synthetic local chain.",
+  "payment": {
+    "attestations": 5,
+    "booking_confirmations": 2,
+    "events": 10,
+    "flow": "SAME_CURRENCY",
+    "id": "PAY-73CE47B88C0146E59A63",
+    "journals": 1,
+    "state": "SETTLED",
+    "token_operations": 1,
+    "transaction_id": "REAL-SAME-CCY-1"
+  },
+  "search": {
+    "counts": {
+      "accounts": 0,
+      "attestations": 5,
+      "iso_messages": 0,
+      "issuers": 0,
+      "payments": 1,
+      "token_operations": 1
+    },
+    "query": "REAL-SAME-CCY-1"
+  },
+  "topology": {
+    "account_holders": 6,
+    "block_explorer": {
+      "base_url": "http://127.0.0.1:4000"
+    },
+    "evidence_schemas": 6,
+    "graph_edges": 18,
+    "graph_nodes": 9,
+    "participants": 11
+  },
+  "ui_pages": {
+    "explorer": 200,
+    "payment_data_in_shell": false,
+    "platform": 200
+  }
+}

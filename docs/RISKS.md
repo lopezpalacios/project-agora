@@ -41,6 +41,14 @@
 7. Independent smart-contract audit and dependency-lock policy.
 8. A protected staging environment with credentials and a full end-to-end rehearsal, including teardown of ephemeral participants.
 
+
+## Explorer, topology and optional Blockscout
+
+- The explorer and platform map deliberately expose cross-participant records to audit/reconciliation roles. There is no per-participant redaction, approval workflow or read-side audit logging beyond the local design.
+- Node checks on the platform map are JSON-RPC reachability probes. They can show a node as reachable while consensus, disk or mempool health is degraded; they must not be used as an operational health dashboard.
+- Blockscout is optional and source-built because current public images are not available; public images are pre-security-fix. If the source build is not run, the configuration is still only validated, not a verified runtime. Its reduced mode omits internal transactions, block rewards, pending transactions and archival balances, and it does not see Pente private state.
+- Blockscout may expose public chain metadata to anyone who can reach port 4000. Keep the loopback binding; do not publish it. It is not a substitute for control-plane reconciliation or the Agora explorer.
+
 ## Residual risk statement
 
 This repository is a well-tested engineering PoC, not a controlled production environment. Its strongest verified claim is limited to the local shared-ledger run and recorded evidence. It does not demonstrate that real money can move, that legal finality is achieved, or that independent institutions can safely interoperate across separate ledgers.

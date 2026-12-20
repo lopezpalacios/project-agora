@@ -1,13 +1,13 @@
 # Testing map
 
-**Status:** the Python test suite reports **111 passed, 0 failed, 0 skipped** in the local environment and emits [evidence/test-results.json](../evidence/test-results.json). Separate real-chain verification is recorded in [evidence/real-chain-verification.json](../evidence/real-chain-verification.json) and [evidence/real-adapters-smoke.json](../evidence/real-adapters-smoke.json). Real-chain verification is not part of the automated unit suite.
+**Status:** the Python test suite reports **121 passed, 0 failed, 0 skipped** in the local environment and emits [evidence/test-results.json](../evidence/test-results.json). Separate real-chain verification is recorded in [evidence/real-chain-verification.json](../evidence/real-chain-verification.json) and [evidence/real-adapters-smoke.json](../evidence/real-adapters-smoke.json). Real-chain verification is not part of the automated unit suite.
 
 ## Commands
 
 ```bash
 ./scripts/test/all.sh
-.venv/bin/ruff check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
-.venv/bin/ruff format --check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
+.venv/bin/ruff check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py scripts/verify/explorer-topology-smoke.py
+.venv/bin/ruff format --check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py scripts/verify/explorer-topology-smoke.py
 ./scripts/verify/environment.sh
 .venv/bin/python scripts/verify/iso_schemas.py
 ```
@@ -53,6 +53,7 @@ The numbers correspond to the 25 requested scenarios. "Verified" means an automa
 - **Oracle/FX:** signed reference rates, market data and NAV separation, outlier rejection, stale-rate refresh, future timestamp rejection, quote corporate binding and acceptance.
 - **Reconciliation:** missing confirmations, duplicate token ops, partial FX, wrong amount, rejected transactions, unmatched ops, supply mismatch, delayed confirmations, revoked evidence, ISO lifecycle failure.
 - **API:** health unauthenticated, mutation auth required, deposit/payment through API, FX acceptance, dashboard permissions, ISO ingestion/retrieval, unknown token rejection.
+- **Explorer and topology:** audit/reconciliation role enforcement; search by payment, transaction, reference, EAS UID, token operation, external reference, account and issuer; ISO search/details; payment evidence/booking/quote/PvP/reconciliation aggregation; simulated topology; bridge token, node-check and EAS metadata pass-through; public HTML shells linked from the dashboard.
 - **Funds:** signed NAV, subscriptions/redemptions, unit over-redemption prevention, fund-currency denomination, permission/own-cash-account checks, proof that fund units are not bank deposit tokens.
 - **Treasury:** projection/reserve/capacity, participant scoping, API forecast flow.
 - **Cross-network:** signed envelopes, delivery idempotence, tamper/wrong-network rejection, expiry, nonce replay, message-ID conflicts, source proof finality, destination outage retry.
@@ -66,6 +67,13 @@ The numbers correspond to the 25 requested scenarios. "Verified" means an automa
 2. `scripts/verify/real-adapters-smoke.py`
    - Verifies EAS on-chain attestation, ordinary verify, revoke and verify-after-revoke, short-lived expiry, Pente privacy group member read and node3 outsider denial.
    - This test discovered that EAS `isAttestationValid` alone is insufficient and drove the explicit revocation/expiry checks in the adapters.
+3. `scripts/verify/explorer-topology-smoke.py`
+   - Copies the local real-chain database, issues its own audit token in the copy, searches an existing payment, verifies a real EAS record and assembles the topology.
+   - Recorded result: real EAS valid, three node checks, live token addresses/supplies and no embedded data in the public shells. Output: `evidence/explorer-topology-verification.json`.
+   - The explorer and platform browser shells were additionally exercised in a local headless Chromium session; that is not an automated CI test.
+4. `scripts/verify/blockscout-smoke.py` (optional)
+   - Requires the optional Blockscout stack. Verifies liveness/readiness/API health, UI, block/transaction index and optional transaction/contract/token lookups.
+   - Recorded result on 2026-12-20: source build succeeded, UI/API healthy, latest indexed block 776 matched chain head 776, known Noto transfer found at block 53, EAS contract recognized, Noto token lookup returned 404. Output: `evidence/blockscout-verification.json`.
 
 The real tests are not in the default pytest suite because they require a Kubernetes cluster, real chain contracts, a running bridge and wall-clock time. They were executed for this build and their outputs are archived in `evidence/`. They must not be pointed at production or customer systems.
 
@@ -73,5 +81,5 @@ The real tests are not in the default pytest suite because they require a Kubern
 
 - The test suite reports 0 skipped tests in the recorded run.
 - No test is marked passed if it was skipped.
-- Real-chain checks have separate evidence and are not counted as part of the 111 automated tests.
-- The Nix build disables upstream tests for FastAPI and Pydantic only (their test-only inputs pull heavyweight extra closures); that is a build-system workaround, not an Agora test. Agora's 111 tests run in `nix flake check` and the Nix dev shell. See [BUILD_STATUS.md](BUILD_STATUS.md).
+- Real-chain checks have separate evidence and are not counted as part of the 121 automated tests.
+- The Nix build disables upstream tests for FastAPI and Pydantic only (their test-only inputs pull heavyweight extra closures); that is a build-system workaround, not an Agora test. Agora's 121 tests run in `nix flake check` and the Nix dev shell. See [BUILD_STATUS.md](BUILD_STATUS.md).
