@@ -1,0 +1,571 @@
+{
+  "environment": "local-synthetic",
+  "policy_version": "agora-poc-2026.1",
+  "participants": [
+    {
+      "id": "EUR-BC",
+      "name": "Europa Clearing Bank (Synthetic)",
+      "type": "booking_centre",
+      "legal_entity_id": "LE-EUR-BC",
+      "primary_booking_centre": "EUR-BC",
+      "permitted_currencies": [
+        "EUR"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "USD-BC",
+      "name": "Dollar Settlement Bank (Synthetic)",
+      "type": "booking_centre",
+      "legal_entity_id": "LE-USD-BC",
+      "primary_booking_centre": "USD-BC",
+      "permitted_currencies": [
+        "USD"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CHF-BC",
+      "name": "Helvetia Booking Bank (Synthetic)",
+      "type": "booking_centre",
+      "legal_entity_id": "LE-CHF-BC",
+      "primary_booking_centre": "CHF-BC",
+      "permitted_currencies": [
+        "CHF"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CORP-A",
+      "name": "Atlas Industrial Group (Synthetic)",
+      "type": "corporate",
+      "legal_entity_id": "LE-CORP-A",
+      "primary_booking_centre": "EUR-BC",
+      "permitted_currencies": [
+        "EUR",
+        "USD",
+        "CHF"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CORP-B",
+      "name": "Boreal Logistics Holdings (Synthetic)",
+      "type": "corporate",
+      "legal_entity_id": "LE-CORP-B",
+      "primary_booking_centre": "USD-BC",
+      "permitted_currencies": [
+        "EUR",
+        "USD",
+        "CHF"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CORP-C",
+      "name": "Cantonal Treasury Partners (Synthetic)",
+      "type": "corporate",
+      "legal_entity_id": "LE-CORP-C",
+      "primary_booking_centre": "CHF-BC",
+      "permitted_currencies": [
+        "EUR",
+        "USD",
+        "CHF"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CORP-D",
+      "name": "Danube Manufacturing (Synthetic)",
+      "type": "corporate",
+      "legal_entity_id": "LE-CORP-D",
+      "primary_booking_centre": "EUR-BC",
+      "permitted_currencies": [
+        "EUR",
+        "USD",
+        "CHF"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "FX-LP",
+      "name": "Agora FX Liquidity Provider (Synthetic)",
+      "type": "fx_liquidity_provider",
+      "legal_entity_id": "LE-FX-LP",
+      "primary_booking_centre": "USD-BC",
+      "permitted_currencies": [
+        "EUR",
+        "USD",
+        "CHF"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "CORP-X",
+      "name": "Unonboarded Counterparty (Synthetic)",
+      "type": "corporate",
+      "legal_entity_id": "LE-CORP-X",
+      "primary_booking_centre": "EUR-BC",
+      "permitted_currencies": [],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "FUND-AM",
+      "name": "Agora Institutional Money Market Fund (Synthetic)",
+      "type": "asset_manager",
+      "legal_entity_id": "LE-FUND-AM",
+      "primary_booking_centre": null,
+      "permitted_currencies": [
+        "EUR",
+        "USD",
+        "CHF"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "ORACLE",
+      "name": "Agora Market Data Services (Synthetic)",
+      "type": "oracle",
+      "legal_entity_id": "LE-ORACLE",
+      "primary_booking_centre": null,
+      "permitted_currencies": [],
+      "status": "ACTIVE"
+    }
+  ],
+  "legal_issuers": [
+    {
+      "id": "LE-EUR-BC",
+      "name": "Europa Clearing Bank (Synthetic) - EUR deposit issuer",
+      "currency": "EUR",
+      "booking_centre_id": "EUR-BC",
+      "noto_deployment_id": "pending",
+      "notary_identity": "eurNotary@node1",
+      "deposit_liability_ledger_ref": "EUR-BC-DEPOSIT-LIABILITIES",
+      "issuance_permissions": [
+        "EUR-BC"
+      ],
+      "redemption_permissions": [
+        "EUR-BC"
+      ],
+      "permitted_holder_ids": [
+        "CORP-A",
+        "CORP-B",
+        "CORP-C",
+        "FX-LP",
+        "CORP-D",
+        "FUND-AM"
+      ],
+      "transfer_rules": {
+        "requires_beneficiary_eligibility": true,
+        "same_issuer_only": true
+      },
+      "transaction_limit_minor": 1000000000,
+      "auto_finality": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "LE-USD-BC",
+      "name": "Dollar Settlement Bank (Synthetic) - USD deposit issuer",
+      "currency": "USD",
+      "booking_centre_id": "USD-BC",
+      "noto_deployment_id": "pending",
+      "notary_identity": "usdNotary@node2",
+      "deposit_liability_ledger_ref": "USD-BC-DEPOSIT-LIABILITIES",
+      "issuance_permissions": [
+        "USD-BC"
+      ],
+      "redemption_permissions": [
+        "USD-BC"
+      ],
+      "permitted_holder_ids": [
+        "CORP-A",
+        "CORP-B",
+        "CORP-C",
+        "FX-LP",
+        "CORP-D",
+        "FUND-AM"
+      ],
+      "transfer_rules": {
+        "requires_beneficiary_eligibility": true,
+        "same_issuer_only": true
+      },
+      "transaction_limit_minor": 1000000000,
+      "auto_finality": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "LE-CHF-BC",
+      "name": "Helvetia Booking Bank (Synthetic) - CHF deposit issuer",
+      "currency": "CHF",
+      "booking_centre_id": "CHF-BC",
+      "noto_deployment_id": "pending",
+      "notary_identity": "chfNotary@node3",
+      "deposit_liability_ledger_ref": "CHF-BC-DEPOSIT-LIABILITIES",
+      "issuance_permissions": [
+        "CHF-BC"
+      ],
+      "redemption_permissions": [
+        "CHF-BC"
+      ],
+      "permitted_holder_ids": [
+        "CORP-A",
+        "CORP-B",
+        "CORP-C",
+        "FX-LP",
+        "CORP-D",
+        "FUND-AM"
+      ],
+      "transfer_rules": {
+        "requires_beneficiary_eligibility": true,
+        "same_issuer_only": true
+      },
+      "transaction_limit_minor": 1000000000,
+      "auto_finality": true,
+      "status": "ACTIVE"
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-CORP-A-EUR",
+      "participant_id": "CORP-A",
+      "legal_issuer_id": "LE-EUR-BC",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-CORP-A-USD",
+      "participant_id": "CORP-A",
+      "legal_issuer_id": "LE-USD-BC",
+      "currency": "USD"
+    },
+    {
+      "account_id": "ACC-CORP-A-CHF",
+      "participant_id": "CORP-A",
+      "legal_issuer_id": "LE-CHF-BC",
+      "currency": "CHF"
+    },
+    {
+      "account_id": "ACC-CORP-B-EUR",
+      "participant_id": "CORP-B",
+      "legal_issuer_id": "LE-EUR-BC",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-CORP-B-USD",
+      "participant_id": "CORP-B",
+      "legal_issuer_id": "LE-USD-BC",
+      "currency": "USD"
+    },
+    {
+      "account_id": "ACC-CORP-B-CHF",
+      "participant_id": "CORP-B",
+      "legal_issuer_id": "LE-CHF-BC",
+      "currency": "CHF"
+    },
+    {
+      "account_id": "ACC-CORP-C-EUR",
+      "participant_id": "CORP-C",
+      "legal_issuer_id": "LE-EUR-BC",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-CORP-C-USD",
+      "participant_id": "CORP-C",
+      "legal_issuer_id": "LE-USD-BC",
+      "currency": "USD"
+    },
+    {
+      "account_id": "ACC-CORP-C-CHF",
+      "participant_id": "CORP-C",
+      "legal_issuer_id": "LE-CHF-BC",
+      "currency": "CHF"
+    },
+    {
+      "account_id": "ACC-FX-LP-EUR",
+      "participant_id": "FX-LP",
+      "legal_issuer_id": "LE-EUR-BC",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-FX-LP-USD",
+      "participant_id": "FX-LP",
+      "legal_issuer_id": "LE-USD-BC",
+      "currency": "USD"
+    },
+    {
+      "account_id": "ACC-FX-LP-CHF",
+      "participant_id": "FX-LP",
+      "legal_issuer_id": "LE-CHF-BC",
+      "currency": "CHF"
+    },
+    {
+      "account_id": "ACC-CORP-D-EUR",
+      "participant_id": "CORP-D",
+      "legal_issuer_id": "LE-EUR-BC",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-CORP-D-USD",
+      "participant_id": "CORP-D",
+      "legal_issuer_id": "LE-USD-BC",
+      "currency": "USD"
+    },
+    {
+      "account_id": "ACC-CORP-D-CHF",
+      "participant_id": "CORP-D",
+      "legal_issuer_id": "LE-CHF-BC",
+      "currency": "CHF"
+    },
+    {
+      "account_id": "ACC-FUND-AM-EUR",
+      "participant_id": "FUND-AM",
+      "legal_issuer_id": "LE-EUR-BC",
+      "currency": "EUR"
+    },
+    {
+      "account_id": "ACC-FUND-AM-USD",
+      "participant_id": "FUND-AM",
+      "legal_issuer_id": "LE-USD-BC",
+      "currency": "USD"
+    },
+    {
+      "account_id": "ACC-FUND-AM-CHF",
+      "participant_id": "FUND-AM",
+      "legal_issuer_id": "LE-CHF-BC",
+      "currency": "CHF"
+    }
+  ],
+  "actors": [
+    {
+      "id": "ACT-EUR-OPS",
+      "name": "EUR Booking Centre Operations (Synthetic)",
+      "participant_id": "EUR-BC",
+      "roles": [
+        "issuance.execute:LE-EUR-BC",
+        "redemption.execute:LE-EUR-BC",
+        "finality.finalize:LE-EUR-BC",
+        "compliance.approve:LE-EUR-BC",
+        "account.open:LE-EUR-BC",
+        "reconciliation.run",
+        "evidence.revoke"
+      ]
+    },
+    {
+      "id": "ACT-USD-OPS",
+      "name": "USD Booking Centre Operations (Synthetic)",
+      "participant_id": "USD-BC",
+      "roles": [
+        "issuance.execute:LE-USD-BC",
+        "redemption.execute:LE-USD-BC",
+        "finality.finalize:LE-USD-BC",
+        "compliance.approve:LE-USD-BC",
+        "account.open:LE-USD-BC",
+        "reconciliation.run",
+        "evidence.revoke"
+      ]
+    },
+    {
+      "id": "ACT-CHF-OPS",
+      "name": "CHF Booking Centre Operations (Synthetic)",
+      "participant_id": "CHF-BC",
+      "roles": [
+        "issuance.execute:LE-CHF-BC",
+        "redemption.execute:LE-CHF-BC",
+        "finality.finalize:LE-CHF-BC",
+        "compliance.approve:LE-CHF-BC",
+        "account.open:LE-CHF-BC",
+        "reconciliation.run",
+        "evidence.revoke"
+      ]
+    },
+    {
+      "id": "ACT-CORP-A",
+      "name": "Atlas Treasury (Synthetic)",
+      "participant_id": "CORP-A",
+      "roles": [
+        "payment.initiate",
+        "fund.subscribe"
+      ]
+    },
+    {
+      "id": "ACT-CORP-B",
+      "name": "Boreal Treasury (Synthetic)",
+      "participant_id": "CORP-B",
+      "roles": [
+        "payment.initiate",
+        "fund.subscribe"
+      ]
+    },
+    {
+      "id": "ACT-CORP-C",
+      "name": "Cantonal Treasury (Synthetic)",
+      "participant_id": "CORP-C",
+      "roles": [
+        "payment.initiate",
+        "fund.subscribe"
+      ]
+    },
+    {
+      "id": "ACT-FX-LP",
+      "name": "Agora FX Liquidity Desk (Synthetic)",
+      "participant_id": "FX-LP",
+      "roles": [
+        "fx.provide_liquidity",
+        "fx.accept_quote"
+      ]
+    },
+    {
+      "id": "ACT-FUND-AM",
+      "name": "Agora Fund Operations (Synthetic)",
+      "participant_id": "FUND-AM",
+      "roles": [
+        "fund.manage",
+        "fund.nav"
+      ]
+    },
+    {
+      "id": "ACT-ORACLE",
+      "name": "Agora Oracle Operations (Synthetic)",
+      "participant_id": "ORACLE",
+      "roles": [
+        "oracle.publish",
+        "oracle.sign"
+      ]
+    },
+    {
+      "id": "ACT-AUDITOR",
+      "name": "Independent Audit Function (Synthetic)",
+      "participant_id": "ORACLE",
+      "roles": [
+        "audit.read",
+        "reconciliation.run"
+      ]
+    },
+    {
+      "id": "ACT-CORP-D",
+      "name": "Danube Treasury (Synthetic)",
+      "participant_id": "CORP-D",
+      "roles": [
+        "payment.initiate",
+        "fund.subscribe"
+      ]
+    }
+  ],
+  "compliance": {
+    "policy_version": "agora-poc-2026.1",
+    "max_single_payment_minor": 500000000,
+    "require_compliance_evidence": true,
+    "require_beneficiary_evidence": true,
+    "require_instruction_evidence": true
+  },
+  "oracle": {
+    "max_age_seconds": 60,
+    "fx_pairs": [
+      [
+        "EUR",
+        "USD"
+      ],
+      [
+        "EUR",
+        "CHF"
+      ],
+      [
+        "USD",
+        "CHF"
+      ]
+    ],
+    "reference_rates": {
+      "EUR/USD": "1.0815",
+      "EUR/CHF": "0.9310",
+      "USD/CHF": "0.8608"
+    },
+    "market_instruments": [
+      "SPX",
+      "NDX",
+      "SPY",
+      "VOO",
+      "QQQ"
+    ],
+    "market_data": {
+      "SPX": "6815.20",
+      "NDX": "25380.40",
+      "SPY": "679.85",
+      "VOO": "623.40",
+      "QQQ": "611.20"
+    }
+  },
+  "fund": {
+    "id": "FUND-AGORA-MMF-001",
+    "name": "Agora Institutional Liquidity Fund (Synthetic)",
+    "currency": "EUR",
+    "isin": "XS000000AGORA",
+    "nav": "1.0000",
+    "valuation_timestamp": "2026-12-19T15:00:00Z"
+  },
+  "fx": {
+    "liquidity_provider_id": "FX-LP",
+    "quote_ttl_seconds": 30,
+    "fee_bps": "5",
+    "fixed_fee_minor": 0
+  },
+  "paladin": {
+    "nodes": [
+      {
+        "name": "node1",
+        "http_url": "http://127.0.0.1:31548",
+        "ws_url": "ws://127.0.0.1:31549",
+        "besu_http_url": "http://127.0.0.1:31545",
+        "besu_ws_url": "ws://127.0.0.1:31546"
+      },
+      {
+        "name": "node2",
+        "http_url": "http://127.0.0.1:31648",
+        "ws_url": "ws://127.0.0.1:31649",
+        "besu_http_url": "http://127.0.0.1:31645",
+        "besu_ws_url": "ws://127.0.0.1:31646"
+      },
+      {
+        "name": "node3",
+        "http_url": "http://127.0.0.1:31748",
+        "ws_url": "ws://127.0.0.1:31749",
+        "besu_http_url": "http://127.0.0.1:31745",
+        "besu_ws_url": "ws://127.0.0.1:31746"
+      },
+      {
+        "name": "node4",
+        "http_url": "http://127.0.0.1:31848",
+        "ws_url": "ws://127.0.0.1:31849",
+        "besu_http_url": "http://127.0.0.1:31845",
+        "besu_ws_url": "ws://127.0.0.1:31846"
+      }
+    ],
+    "identity_nodes": {
+      "EUR-BC": "node1",
+      "USD-BC": "node2",
+      "CHF-BC": "node3",
+      "CORP-A": "node3",
+      "CORP-B": "node3",
+      "CORP-C": "node3",
+      "FX-LP": "node3",
+      "CORP-D": "node3"
+    },
+    "issuer_identities": {
+      "LE-EUR-BC": "eurNotary@node1",
+      "LE-USD-BC": "usdNotary@node2",
+      "LE-CHF-BC": "chfNotary@node3"
+    },
+    "participant_identities": {
+      "CORP-A": "corpA@node3",
+      "CORP-B": "corpB@node3",
+      "CORP-C": "corpC@node3",
+      "FX-LP": "fxLp@node3",
+      "CORP-D": "corpD@node3",
+      "CORP-X": "corpX@node3",
+      "FUND-AM": "fundAm@node3"
+    }
+  },
+  "evidence": {
+    "orchestrator_identity": "orchestrator@node3",
+    "compliance_identity_prefix": "compliance",
+    "finality_identity_prefix": "finality"
+  }
+}

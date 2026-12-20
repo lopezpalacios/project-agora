@@ -1,0 +1,46 @@
+# Minimal Project Agora Headscale configuration, based on the v0.29.8 example.
+# The deployed staging template is infrastructure/headscale/config.yaml.j2.
+# TLS MUST terminate in front of this listener for anything beyond an isolated
+# private VPC. This staging blueprint uses HTTP on the private VPC only.
+server_url: "http://127.0.0.1:8080"
+listen_addr: 0.0.0.0:8080
+metrics_listen_addr: 127.0.0.1:9090
+grpc_listen_addr: 127.0.0.1:50443
+grpc_allow_insecure: false
+trusted_proxies: []
+
+noise:
+  private_key_path: /var/lib/headscale/noise_private.key
+
+prefixes:
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+  allocation: sequential
+
+derp:
+  server:
+    enabled: false
+  urls: []
+  paths: []
+
+database:
+  type: sqlite
+  sqlite:
+    path: /var/lib/headscale/db.sqlite
+    write_ahead_log: true
+
+policy:
+  mode: file
+  path: /etc/headscale/acl.hujson
+
+dns:
+  magic_dns: true
+  base_domain: agora.internal
+  override_local_dns: true
+  nameservers:
+    global:
+      - 1.1.1.1
+
+log:
+  level: info
+  format: text

@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars and fill in out-of-band. Never commit the real file.
+# Prefer: export TF_VAR_do_token=... and pass non-secret variables via -var-file.
+project_name          = "project-agora-staging"
+environment           = "staging"
+region                = "ams3"
+enable_headscale      = false
+enable_participants   = false
+ssh_key_fingerprints  = ["replace-with-digitalocean-ssh-fingerprint"]
+admin_cidrs           = ["203.0.113.10/32"]

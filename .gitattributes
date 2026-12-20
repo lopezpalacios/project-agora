@@ -1,0 +1,2 @@
+# Official ISO 20022 XSDs must remain byte-identical for SHA-256 provenance checks.
+schemas/iso20022/*.xsd -text

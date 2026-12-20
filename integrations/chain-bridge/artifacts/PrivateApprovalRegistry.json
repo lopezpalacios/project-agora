@@ -1,0 +1,109 @@
+{
+  "contractName": "PrivateApprovalRegistry",
+  "sourceName": "contracts/PrivateApprovalRegistry.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "AlreadyApproved",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnknownPayment",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "paymentId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "approver",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "policyHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "timestamp",
+          "type": "uint64"
+        }
+      ],
+      "name": "ApprovalRecorded",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paymentId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "approvalCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paymentId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "policyHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "approve",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "paymentId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "approver",
+          "type": "address"
+        }
+      ],
+      "name": "isApproved",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "608080604052346015576101de908161001a8239f35b5f80fdfe60806040526004361015610011575f80fd5b5f3560e01c806366f125db146100bb5780638d1ba346146100915763a09e89f51461003a575f80fd5b3461008d57604036600319011261008d576024356001600160a01b038116810361008d576004355f525f60205260405f209060018060a01b03165f52602052602060ff60405f2054166040519015158152f35b5f80fd5b3461008d57602036600319011261008d576004355f526001602052602060405f2054604051908152f35b3461008d57604036600319011261008d576024356004358015610199575f818152602081815260408083203384529091529020805460ff811661018a5760019060ff1916178155826001820155600267ffffffffffffffff421691018167ffffffffffffffff19825416179055815f52600160205260405f2080549060018201809211610176575560405192835260208301527fa2899d0f404751829190468d9d87fb33fa9bdc1b629d17d8aed6427ecf20a6d460403393a3005b634e487b7160e01b5f52601160045260245ffd5b63080fc0bd60e11b5f5260045ffd5b6325e1e7dd60e11b5f5260045ffdfea2646970667358221220a7cb44c415232c53ffeae68a9cc42ff5cd8025164ef049081301446bea23857164736f6c634300081e0033"
+}

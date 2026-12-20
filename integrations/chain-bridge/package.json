@@ -1,0 +1,22 @@
+{
+  "name": "agora-chain-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project Agora adapter bridge for Paladin Noto/Pente/Atom and Ethereum Attestation Service",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@lfdecentralizedtrust/paladin-sdk": "1.0.0",
+    "axios": "1.22.0",
+    "ethers": "6.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

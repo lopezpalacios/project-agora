@@ -1,0 +1,146 @@
+name: Staging infrastructure (manual, protected)
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "plan, apply, destroy-ephemeral-participants, or configure-hosts"
+        type: choice
+        required: true
+        default: plan
+        options:
+          - plan
+          - apply
+          - destroy-ephemeral-participants
+          - configure-hosts
+      confirmation:
+        description: "Type APPLY-STAGING to allow apply/destroy/configure operations"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-infrastructure
+  cancel-in-progress: false
+
+jobs:
+  staging:
+    name: Staging infrastructure (${{ inputs.operation }})
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Enforce manual confirmation for paid-resource operations
+        if: inputs.operation != 'plan'
+        run: |
+          if [ "${{ inputs.confirmation }}" != "APPLY-STAGING" ]; then
+            echo "Refusing operation without exact confirmation APPLY-STAGING." >&2
+            exit 1
+          fi
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+
+      - name: Configure remote Terraform state (DigitalOcean Spaces)
+        working-directory: infrastructure/terraform
+        env:
+          SPACES_BUCKET: ${{ vars.STAGING_TF_STATE_BUCKET }}
+          SPACES_REGION: ${{ vars.STAGING_TF_STATE_REGION }}
+        run: |
+          if [ -z "${SPACES_BUCKET}" ] || [ -z "${SPACES_REGION}" ]; then
+            echo "Set repository/environment variables STAGING_TF_STATE_BUCKET and STAGING_TF_STATE_REGION first." >&2
+            exit 1
+          fi
+          cat > backend.tf <<EOF
+          terraform {
+            backend "s3" {
+              endpoints = { s3 = "https://${SPACES_REGION}.digitaloceanspaces.com" }
+              bucket = "${SPACES_BUCKET}"
+              key    = "project-agora/staging/terraform.tfstate"
+              region = "${SPACES_REGION}"
+              skip_credentials_validation = true
+              skip_region_validation      = true
+              skip_requesting_account_id  = true
+              skip_metadata_api_check     = true
+              force_path_style            = true
+            }
+          }
+          EOF
+
+      - name: Terraform init and validate
+        working-directory: infrastructure/terraform
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.STAGING_SPACES_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.STAGING_SPACES_SECRET_KEY }}
+        run: |
+          terraform init -input=false
+          terraform validate
+
+      - name: Terraform plan
+        working-directory: infrastructure/terraform
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.STAGING_SPACES_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.STAGING_SPACES_SECRET_KEY }}
+          TF_VAR_do_token: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          TF_VAR_ssh_key_fingerprints: ${{ vars.STAGING_SSH_KEY_FINGERPRINTS }}
+          TF_VAR_admin_cidrs: ${{ vars.STAGING_ADMIN_CIDRS }}
+          TF_VAR_enable_headscale: "true"
+          TF_VAR_enable_participants: ${{ inputs.operation == 'destroy-ephemeral-participants' && 'false' || 'true' }}
+        run: terraform plan -input=false -lock-timeout=60s -out=tfplan
+
+      - name: Terraform apply (requires protected staging environment approval)
+        if: inputs.operation == 'apply'
+        working-directory: infrastructure/terraform
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.STAGING_SPACES_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.STAGING_SPACES_SECRET_KEY }}
+          TF_VAR_do_token: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          TF_VAR_ssh_key_fingerprints: ${{ vars.STAGING_SSH_KEY_FINGERPRINTS }}
+          TF_VAR_admin_cidrs: ${{ vars.STAGING_ADMIN_CIDRS }}
+          TF_VAR_enable_headscale: "true"
+          TF_VAR_enable_participants: "true"
+        run: terraform apply -input=false -lock-timeout=60s tfplan
+
+      - name: Destroy ephemeral participant droplets only
+        if: inputs.operation == 'destroy-ephemeral-participants'
+        working-directory: infrastructure/terraform
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.STAGING_SPACES_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.STAGING_SPACES_SECRET_KEY }}
+          TF_VAR_do_token: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          TF_VAR_ssh_key_fingerprints: ${{ vars.STAGING_SSH_KEY_FINGERPRINTS }}
+          TF_VAR_admin_cidrs: ${{ vars.STAGING_ADMIN_CIDRS }}
+          TF_VAR_enable_headscale: "true"
+          TF_VAR_enable_participants: "false"
+        run: terraform apply -input=false -auto-approve -lock-timeout=60s
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Configure hosts with Ansible (manual inventory and preauth key required)
+        if: inputs.operation == 'configure-hosts'
+        env:
+          ANSIBLE_INVENTORY: ${{ secrets.STAGING_ANSIBLE_INVENTORY }}
+          ANSIBLE_PRIVATE_KEY: ${{ secrets.STAGING_ANSIBLE_SSH_KEY }}
+          HEADSCALE_PREAUTH_KEY: ${{ secrets.HEADSCALE_PREAUTH_KEY }}
+        run: |
+          if [ -z "${ANSIBLE_INVENTORY}" ] || [ -z "${ANSIBLE_PRIVATE_KEY}" ] || [ -z "${HEADSCALE_PREAUTH_KEY}" ]; then
+            echo "Set STAGING_ANSIBLE_INVENTORY, STAGING_ANSIBLE_SSH_KEY and HEADSCALE_PREAUTH_KEY environment secrets first." >&2
+            exit 1
+          fi
+          python -m pip install ansible-core==2.19.15
+          printf '%s' "${ANSIBLE_PRIVATE_KEY}" > /tmp/agora-staging-key
+          chmod 600 /tmp/agora-staging-key
+          printf '%s\n' "${ANSIBLE_INVENTORY}" > /tmp/agora-inventory.yml
+          printf '%s\n' "${HEADSCALE_PREAUTH_KEY}" > /tmp/agora-preauth-key
+          cd infrastructure/ansible
+          ansible-playbook -i /tmp/agora-inventory.yml site.yml \
+            --private-key /tmp/agora-staging-key \
+            -e "headscale_preauth_key=$(cat /tmp/agora-preauth-key)"
+          rm -f /tmp/agora-staging-key /tmp/agora-inventory.yml /tmp/agora-preauth-key

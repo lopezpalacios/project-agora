@@ -1,0 +1,286 @@
+{
+  "bridge_health": {
+    "adapter": {
+      "eas": true,
+      "noto": true,
+      "paladin": "v1.0.0",
+      "pente": true
+    },
+    "eas_deployed": true,
+    "pente_groups": 0,
+    "pvp_handles": 2,
+    "runtime_dir": "/Users/jesuslopez/Documents/deepseek-harness/crypto/project-agora/network/.runtime",
+    "service": "agora-chain-bridge",
+    "status": "ok",
+    "token_count": 3
+  },
+  "eas": {
+    "eas": "0xf044172996c176ac6a42851c78c74c598d1569f0",
+    "schema_registry": "0x4a68ed0aa0cbb7c71ee37ddc23508fd3f6b310b2",
+    "schemas": [
+      {
+        "name": "payment_instruction_validation",
+        "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string validationPolicy",
+        "uid": "0x7394beda9b71b6803cbace35171af1def0c0c206808a257a828ec49cd4adf7da"
+      },
+      {
+        "name": "beneficiary_eligibility",
+        "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string eligibilityPolicy",
+        "uid": "0x4bccaab9e90e2e1c38d885c6926414c3ac05d14e91194437fbef7654e8ff5875"
+      },
+      {
+        "name": "originating_compliance_approval",
+        "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string compliancePolicy",
+        "uid": "0xe8e6542057225a3027d992d2423eeb51214c3f77b9f0f250647a70e25564a6cb"
+      },
+      {
+        "name": "fx_quote_acceptance",
+        "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string quoteReference",
+        "uid": "0x5b425db27e12be1875a897f0e25ec999c6a3e6b0c0a4324a5d1d811f56b9e69c"
+      },
+      {
+        "name": "booking_centre_settlement_confirmation",
+        "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string settlementPolicy",
+        "uid": "0xeffb9535af7c268bafb9e616721ab1612f6844f4d226d3eae899bd8ef91d5b5b"
+      },
+      {
+        "name": "final_payment_evidence",
+        "schema": "bytes32 transactionId,bytes32 instructionHash,string issuingEntity,string attestor,string recipient,string policyVersion,uint64 timestamp,uint64 expiry,bytes32 previousAttestation,string evidenceReference",
+        "uid": "0x6d66765b2273bdf10aaef59ae6ec96e88d0ab19aa031b8cb1337b26f15ae2205"
+      }
+    ],
+    "setup": {
+      "beneficiary_eligibility": "0x4bccaab9e90e2e1c38d885c6926414c3ac05d14e91194437fbef7654e8ff5875",
+      "booking_centre_settlement_confirmation": "0xeffb9535af7c268bafb9e616721ab1612f6844f4d226d3eae899bd8ef91d5b5b",
+      "final_payment_evidence": "0x6d66765b2273bdf10aaef59ae6ec96e88d0ab19aa031b8cb1337b26f15ae2205",
+      "fx_quote_acceptance": "0x5b425db27e12be1875a897f0e25ec999c6a3e6b0c0a4324a5d1d811f56b9e69c",
+      "originating_compliance_approval": "0xe8e6542057225a3027d992d2423eeb51214c3f77b9f0f250647a70e25564a6cb",
+      "payment_instruction_validation": "0x7394beda9b71b6803cbace35171af1def0c0c206808a257a828ec49cd4adf7da"
+    }
+  },
+  "environment": "local-paladin-v1.0.0-eas-v1.4.0",
+  "evidence_backend": "EAS_ONCHAIN",
+  "fx_payments": {
+    "EUR_USD": {
+      "confirmations": [
+        {
+          "evidence_reference": "0x597180369103c5e95ec9b100031ade2ee868f4c67fd5c260e31c79b851fd54fe",
+          "leg_id": "JRN-65B31DA6079C5665221A:CREDIT:DEPOSIT:ACC-FX-LP-EUR",
+          "reference": "BK-EUR-BC-5665221A",
+          "status": "FINAL"
+        },
+        {
+          "evidence_reference": "0x597180369103c5e95ec9b100031ade2ee868f4c67fd5c260e31c79b851fd54fe",
+          "leg_id": "JRN-65B31DA6079C5665221A:DEBIT:DEPOSIT:ACC-CORP-A-EUR",
+          "reference": "BK-EUR-BC-5665221A",
+          "status": "FINAL"
+        },
+        {
+          "evidence_reference": "0xb6b8235b5e3e34c3957f08a9e1959857bb1b1b26a2de045ab33fa518aa277c81",
+          "leg_id": "JRN-6D64A07D70D97984102B:CREDIT:DEPOSIT:ACC-CORP-B-USD",
+          "reference": "BK-USD-BC-7984102B",
+          "status": "FINAL"
+        },
+        {
+          "evidence_reference": "0xb6b8235b5e3e34c3957f08a9e1959857bb1b1b26a2de045ab33fa518aa277c81",
+          "leg_id": "JRN-6D64A07D70D97984102B:DEBIT:DEPOSIT:ACC-FX-LP-USD",
+          "reference": "BK-USD-BC-7984102B",
+          "status": "FINAL"
+        }
+      ],
+      "delivery_amount_minor": 1080959,
+      "evidence": [
+        {
+          "schema": "payment_instruction_validation",
+          "tx_hash": "0xddbe0f521dba987e0be4ce9451cc42c656bf8a586848084a30416acfc9d474ba",
+          "uid": "0x3726375ca64792ae490df62bee4a162b2c871afa65cf7721e91fd3e1123b8599"
+        },
+        {
+          "schema": "beneficiary_eligibility",
+          "tx_hash": "0xdd6732d502a0ad8c9ef69b12b69f28899b8dc5efe245d4d90f0f94060de4a973",
+          "uid": "0xcbee09883f8255d3ebf929d65e9577f2753fe78ff53363f4447891ed55929a8b"
+        },
+        {
+          "schema": "originating_compliance_approval",
+          "tx_hash": "0x0f56fc9e7b23f6400cd90388e61c3be0958fab4f653671a32fd639b3ee3c06ec",
+          "uid": "0xf22ab9c8d73c36c4f55c5f3e5b96b5fc6092a33a2eff9ba94b7703f6cff05924"
+        },
+        {
+          "schema": "fx_quote_acceptance",
+          "tx_hash": "0x90fa34de914e0744742aed5c661892484598fbdc10c73b7e332d3281a7381729",
+          "uid": "0xb3b6b641d9e2e52b61625d9fb89e18c539fe173e90a476e4cfe826b3cb463b0e"
+        },
+        {
+          "schema": "booking_centre_settlement_confirmation",
+          "tx_hash": "0x16117065906fbb998eaa3754871a3583f7a178ef117eaea1b4a81595b88c72a2",
+          "uid": "0x597180369103c5e95ec9b100031ade2ee868f4c67fd5c260e31c79b851fd54fe"
+        },
+        {
+          "schema": "booking_centre_settlement_confirmation",
+          "tx_hash": "0x9188f9563955d8d45a8f491ac8ff894324a4b315b661446b6522d13cc8fba62d",
+          "uid": "0xb6b8235b5e3e34c3957f08a9e1959857bb1b1b26a2de045ab33fa518aa277c81"
+        },
+        {
+          "schema": "final_payment_evidence",
+          "tx_hash": "0x81d9a3fd7ebd9f588dea6bd277228e62382c91a676e76dc6a1df36efbca0aa6b",
+          "uid": "0xce11444ed776fe4c90201d4843dc7c1033c22b411e2f87d3a3dd160297d1051e"
+        }
+      ],
+      "flow": "FX",
+      "payment_id": "PAY-E2841973CF2F42C2BD89",
+      "source_amount_minor": 1000000,
+      "state": "SETTLED",
+      "token_txs": [
+        "0x20e1b9d2537c9dc680339a9330006f17cd2f34404292791adb728f182fa6f900"
+      ],
+      "transaction_id": "REAL-FX-EUR-USD-1"
+    },
+    "USD_CHF": {
+      "confirmations": [
+        {
+          "evidence_reference": "0x749ac2c10cd832210da302db7dff697e1bb0d226085e899065eddb4213c3f430",
+          "leg_id": "JRN-09C234971BE3B5289D16:CREDIT:DEPOSIT:ACC-CORP-C-CHF",
+          "reference": "BK-CHF-BC-B5289D16",
+          "status": "FINAL"
+        },
+        {
+          "evidence_reference": "0x749ac2c10cd832210da302db7dff697e1bb0d226085e899065eddb4213c3f430",
+          "leg_id": "JRN-09C234971BE3B5289D16:DEBIT:DEPOSIT:ACC-FX-LP-CHF",
+          "reference": "BK-CHF-BC-B5289D16",
+          "status": "FINAL"
+        },
+        {
+          "evidence_reference": "0x8eb62bb1221b6c964788108e41ebb4b185650b538dbe10b5fea9571d1927b458",
+          "leg_id": "JRN-D3104B334B72FD455E82:CREDIT:DEPOSIT:ACC-FX-LP-USD",
+          "reference": "BK-USD-BC-FD455E82",
+          "status": "FINAL"
+        },
+        {
+          "evidence_reference": "0x8eb62bb1221b6c964788108e41ebb4b185650b538dbe10b5fea9571d1927b458",
+          "leg_id": "JRN-D3104B334B72FD455E82:DEBIT:DEPOSIT:ACC-CORP-B-USD",
+          "reference": "BK-USD-BC-FD455E82",
+          "status": "FINAL"
+        }
+      ],
+      "delivery_amount_minor": 860370,
+      "evidence": [
+        {
+          "schema": "payment_instruction_validation",
+          "tx_hash": "0xec1fd93104d66745668143c899a50a2b8ee90a640ac77f8474437b69962a31b0",
+          "uid": "0x367112cfc544d05e263f4023c59548ec32492ab5978630bcd3f28a9ff87fa6da"
+        },
+        {
+          "schema": "beneficiary_eligibility",
+          "tx_hash": "0x85d016b2e9971353b17b7de2a179e95ca21732702bdbf62c6c112a2ec99bec89",
+          "uid": "0x6688ec70d4eb5f93dce5f63f6357a398563b4e02e9e268d4f250ac3a8e310906"
+        },
+        {
+          "schema": "originating_compliance_approval",
+          "tx_hash": "0xe8db4a1a8d5cb27d13a0e1538a402c681d2178e0f3d9a529ec725b6ce8533792",
+          "uid": "0x77f8f62c35990f82301dac89662b603c0a3dc11c79360b12ca37ccb75b4f5140"
+        },
+        {
+          "schema": "fx_quote_acceptance",
+          "tx_hash": "0x2d2ed08de0c141acdf49abe03aca2a30804441685e9fe15544ba482765aa14b9",
+          "uid": "0x4f21a00712b2077ca31b85f9c5192a0e920ac80cfacc745423dc6bc84f3791b3"
+        },
+        {
+          "schema": "booking_centre_settlement_confirmation",
+          "tx_hash": "0xecd062a8e76ab3507a940cca615aca99dabe1534ccde3d11d4eb85bad5bebf27",
+          "uid": "0x8eb62bb1221b6c964788108e41ebb4b185650b538dbe10b5fea9571d1927b458"
+        },
+        {
+          "schema": "booking_centre_settlement_confirmation",
+          "tx_hash": "0x778700ffcf5b380a67a7c52a795bfdd7df28553aa8bb4c3cb200182687d21b8d",
+          "uid": "0x749ac2c10cd832210da302db7dff697e1bb0d226085e899065eddb4213c3f430"
+        },
+        {
+          "schema": "final_payment_evidence",
+          "tx_hash": "0x1e59a0a4e24f39cb303e076bc0d64fee70a74470b5638952b5d69bea9254c8c1",
+          "uid": "0xd70d903fdcbc29509d9256ba7b01702fbefc00a37c851abefc7f54d5ad569e1c"
+        }
+      ],
+      "flow": "FX",
+      "payment_id": "PAY-56CD559F815F4633ACDC",
+      "source_amount_minor": 1000000,
+      "state": "SETTLED",
+      "token_txs": [
+        "0x8fd1ff5cf78946c80768be6809b0f41e8d4823ca4416daabd53f94f911322925"
+      ],
+      "transaction_id": "REAL-FX-USD-CHF-1"
+    }
+  },
+  "issuances": {
+    "A_EUR": "DEP-353392F12ACE479DB70D",
+    "B_USD": "DEP-D26B410AB4604BE0B376",
+    "C_CHF": "DEP-809678C031B9464C8F6C",
+    "LP_CHF": "DEP-E6DA37CBDD2A413692D5",
+    "LP_USD": "DEP-158F85B568BC4059B063"
+  },
+  "note": "Synthetic PoC. Real local chain, synthetic funds and synthetic legal entities.",
+  "reconciliation": {
+    "finding_count": 0,
+    "findings": [],
+    "run_id": "RUN-8D86F37049724ED9B2D7",
+    "status": "MATCHED"
+  },
+  "same_currency_payment": {
+    "confirmations": [
+      {
+        "evidence_reference": "0x40692b369d760d2a936fa96208a7fdb4c98cc830d589b5e3fb08640b21d0f462",
+        "leg_id": "JRN-95F469C1B7BBFFC17DA8:CREDIT:DEPOSIT:ACC-CORP-D-EUR",
+        "reference": "BK-EUR-BC-FFC17DA8",
+        "status": "FINAL"
+      },
+      {
+        "evidence_reference": "0x40692b369d760d2a936fa96208a7fdb4c98cc830d589b5e3fb08640b21d0f462",
+        "leg_id": "JRN-95F469C1B7BBFFC17DA8:DEBIT:DEPOSIT:ACC-CORP-A-EUR",
+        "reference": "BK-EUR-BC-FFC17DA8",
+        "status": "FINAL"
+      }
+    ],
+    "delivery_amount_minor": null,
+    "evidence": [
+      {
+        "schema": "payment_instruction_validation",
+        "tx_hash": "0xe60f91975e4c727103d109e8a210ac9756af1fa710da0ce142b87e78c28e1109",
+        "uid": "0x1fa1fac953e8363296cde9f33e0f8ae69794fd25d9a2069123144c72a775a452"
+      },
+      {
+        "schema": "beneficiary_eligibility",
+        "tx_hash": "0x4626963df2769e5772a7c9bfc8c8217ecadb3d556fba10ab83f6deb5b85a857c",
+        "uid": "0xabf2e92f63ea197ff634bcf8ce9395f43f9f8851d9225e7f2a02c8574f3c5e6d"
+      },
+      {
+        "schema": "originating_compliance_approval",
+        "tx_hash": "0xef5e34a4d0fb812796ff5afb0d71da5f5bc454448c65e12a044b8052e792c996",
+        "uid": "0x28093770c22654c4fa7f2136158e32cb733e21640f76baf680bc85f686e65448"
+      },
+      {
+        "schema": "booking_centre_settlement_confirmation",
+        "tx_hash": "0x7c5eed0e4f0ed263cd51986e9854d0081619ef47a90210a4c42844bbfd880800",
+        "uid": "0x40692b369d760d2a936fa96208a7fdb4c98cc830d589b5e3fb08640b21d0f462"
+      },
+      {
+        "schema": "final_payment_evidence",
+        "tx_hash": "0xd7f04a434a5fca83dfa2411038c6d21f7ac2da1228760e2485e6deb5513419e3",
+        "uid": "0xcec2f78724f9106fbc28db183287a2910d7170ca1970128fa496098b9a9fc99f"
+      }
+    ],
+    "flow": "SAME_CURRENCY",
+    "payment_id": "PAY-73CE47B88C0146E59A63",
+    "source_amount_minor": 1000000,
+    "state": "SETTLED",
+    "token_txs": [
+      "0xb1c2eef204b245886891778ad135d1f37005dd88ee8725d353ea3d12eff58741"
+    ],
+    "transaction_id": "REAL-SAME-CCY-1"
+  },
+  "token_adapter": "paladin-noto",
+  "tokens": {
+    "LE-CHF-BC": "0x55b602c54f7656df7f20c64cd8da2353ad616d47",
+    "LE-EUR-BC": "0xe4f45f50e9603e8730e8ddd31b2b8be12ea2c637",
+    "LE-USD-BC": "0x4c1279ccde5fe182735b78c2f6e0d5dd0bc6a7e9"
+  },
+  "verified_at": "2026-12-19T17:35:18.798245+00:00"
+}

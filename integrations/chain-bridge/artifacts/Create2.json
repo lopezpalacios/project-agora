@@ -1,0 +1,12 @@
+{
+  "contractName": "Create2",
+  "sourceName": "@openzeppelin/contracts/utils/Create2.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "Create2EmptyBytecode",
+      "type": "error"
+    }
+  ],
+  "bytecode": "6080806040523460175760399081601c823930815050f35b5f80fdfe5f80fdfea26469706673582212201ce28eb24de53bb0d8b1c568abb683eee7652dc8b6d14cd0b9dc57cf09aabdb564736f6c634300081e0033"
+}

@@ -1,0 +1,125 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify release source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check agora tests scripts/verify/real-chain-smoke.py scripts/verify/real-adapters-smoke.py
+      - run: ./scripts/test/all.sh
+
+  api-image:
+    name: Build and push API image
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/project-agora/agora-api
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.api
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  bridge-image:
+    name: Build and push chain bridge image
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/project-agora/agora-chain-bridge
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.bridge
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  github-release:
+    name: Publish GitHub release
+    needs: [verify, api-image, bridge-image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create release notes
+        run: |
+          cat > release-notes.md <<'EOF'
+          Project Agora release.
+
+          This is a synthetic proof of concept. It is not a bank, does not connect real customer accounts, does not move real funds, and does not establish legal payment discharge.
+
+          Recorded build information:
+          - Git commit: `${{ github.sha }}`
+          - Nix lockfile: `flake.lock` in this repository
+          - Paladin: v1.0.0 (chart 1.0.0)
+          - Besu: 25.8.0 (devnet chart default)
+          - Noto/Pente: Paladin v1.0.0 built-ins
+          - EAS contracts: 1.4.0 (ABIs/bytecode vendored from package 1.9.0)
+          - ISO 20022 XSDs: pain.001.001.09, pain.002.001.10, pacs.008.001.08, pacs.009.001.08, pacs.002.001.10, pacs.004.001.09, pacs.028.001.03, camt.053.001.08
+          - API image digest: `${{ needs.api-image.outputs.digest }}`
+          - Chain bridge image digest: `${{ needs.bridge-image.outputs.digest }}`
+          - CI run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+          Limitations and unresolved risks are maintained in docs/BUILD_STATUS.md and docs/RISKS.md.
+          EOF
+          cat release-notes.md
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" --title "Project Agora ${GITHUB_REF_NAME}" --notes-file release-notes.md

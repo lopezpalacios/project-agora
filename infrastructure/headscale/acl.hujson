@@ -1,0 +1,29 @@
+{
+  // Project Agora staging ACL policy. Replace operator identities and tags
+  // before applying to a real environment.
+  "tagOwners": {
+    "tag:ops": ["autogroup:admin"],
+    "tag:eur-bc": ["autogroup:admin"],
+    "tag:usd-bc": ["autogroup:admin"],
+    "tag:chf-bc": ["autogroup:admin"],
+    "tag:corporate": ["autogroup:admin"],
+    "tag:oracle": ["autogroup:admin"]
+  },
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["tag:ops"],
+      "dst": ["*:*"]
+    },
+    {
+      "action": "accept",
+      "src": ["tag:eur-bc", "tag:usd-bc", "tag:chf-bc", "tag:corporate"],
+      "dst": ["tag:eur-bc:8545-8548", "tag:usd-bc:8545-8548", "tag:chf-bc:8545-8548"]
+    },
+    {
+      "action": "accept",
+      "src": ["tag:eur-bc", "tag:usd-bc", "tag:chf-bc", "tag:corporate"],
+      "dst": ["tag:oracle:8443"]
+    }
+  ]
+}
